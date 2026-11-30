@@ -693,7 +693,7 @@ replaceText(TXT.EN.HL, TXT.LOC[i].HL, false, true, app.activeDocument.spreads[i]
 
 ## report(_message, title, [showFilter], [showCompact]_)
 
-Displays a message in a scrollable list with optional filtering and/or compact mode.
+Displays a message in a resizable, scrollable list with optional filtering and/or compact mode.
 Inspired by [this](http://web.archive.org/web/20100807190517/http://forums.adobe.com/message/2869250#2869250) snippet by Peter Kahrel.
 
 **Parameters:**
