@@ -63,10 +63,8 @@ function main() {
 	var title = 'Add/merge swatches';
 	var dataFileName = [ 'swatches.tsv', 'swatches.txt' ];
 	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
-	var file, messages, progressBar, rec, colors, colorNames, i;
+	var file, messages, progressBar, parsed, rec, colors, colorNames, oldRedraw, i;
 	var cancelled = false;
-	var oldRedraw;
-	var parsed = { header: [], data: [], errors: [] };
 	var data = { records: [], status: { info: [], warn: [], error: [] } };
 	var counter = { add: 0, merge: 0 };
 	var docHasPath = (function () {
@@ -250,8 +248,10 @@ function main() {
 				c.remove(newSwatch);
 				colors[j] = null; // Removed colors are no longer valid
 				counter.merge++;
-				if (VERBOSITY > 1) stat(data.status, rec.source,
-					'Merged \'' + oldName + '\' with \'' + newSwatch.name + '\'.', 0);
+				if (VERBOSITY > 1) {
+					stat(data.status, rec.source,
+						'Merged \'' + oldName + '\' with \'' + newSwatch.name + '\'.', 0);
+				}
 			} catch (e) {
 				stat(data.status, rec.source,
 					'Could not merge \'' + c.name + '\' with \'' + newSwatch.name + '\'.'
@@ -283,7 +283,7 @@ function main() {
 					patternCache['v:' + v] = pattern;
 				}
 				patterns.push(pattern);
-			} else exact['v:' + v] = true; // Prefix keeps names away from Object.prototype
+			} else { exact['v:' + v] = true; } // Prefix keeps names away from Object.prototype
 		}
 
 		return function (/*string*/key) {

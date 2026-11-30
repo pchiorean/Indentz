@@ -58,7 +58,7 @@ if (!(doc = app.activeDocument)) exit();
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Default layers');
 
 function main() {
-	var file, messages, oldActiveLayer, newLayer, tmpLayer, oldRedraw, rec, i;
+	var file, messages, oldActiveLayer, newLayer, tmpLayer, oldRedraw, parsed, rec, i;
 	var title = 'Add/merge layers';
 	var dataFileName = [ 'layers.tsv', 'layers.txt' ];
 	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
@@ -70,7 +70,6 @@ function main() {
 		return colors;
 	}());
 	var patternCache = {};
-	var parsed = { header: [], data: [], errors: [] };
 	var data = { records: [], status: { info: [], warn: [], error: [] } };
 	var counter = { add: 0, merge: 0 };
 	var docHasPath = (function () {
@@ -126,8 +125,10 @@ function main() {
 				tmpLayer = doc.layers.item(data.records[i + 1].name);
 				if (tmpLayer.isValid && (newLayer.index > tmpLayer.index)) {
 					newLayer.move(LocationOptions.BEFORE, tmpLayer);
-					if (VERBOSITY > 1) stat(data.status, rec.source,
-						'Moved \'' + newLayer.name + '\' above \'' + tmpLayer.name + '\'.', 0);
+					if (VERBOSITY > 1) {
+						stat(data.status, rec.source,
+							'Moved \'' + newLayer.name + '\' above \'' + tmpLayer.name + '\'.', 0);
+					}
 				}
 			}
 		}
@@ -239,8 +240,10 @@ function main() {
 			if (targetLayer.visible !== oldLayerVisibility) targetLayer.visible = oldLayerVisibility;
 			if (oldName !== targetLayer.name) {
 				counter.merge++;
-				if (VERBOSITY > 1) stat(data.status, rec.source,
-					'Merged \'' + oldName + '\' with \'' + targetLayer.name + '\'.', 0);
+				if (VERBOSITY > 1) {
+					stat(data.status, rec.source,
+						'Merged \'' + oldName + '\' with \'' + targetLayer.name + '\'.', 0);
+				}
 			}
 		}
 		return targetLayer;
@@ -268,7 +271,7 @@ function main() {
 					patternCache['v:' + v] = pattern;
 				}
 				patterns.push(pattern);
-			} else exact['v:' + v] = true; // Prefix keeps names away from Object.prototype
+			} else { exact['v:' + v] = true; } // Prefix keeps names away from Object.prototype
 		}
 
 		return function (/*string*/key) {
