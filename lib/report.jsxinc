@@ -1,8 +1,8 @@
 /**
- * Displays a message in a scrollable list with optional filtering and/or compact mode.
+ * Displays a message in a resizable, scrollable list with optional filtering and/or compact mode.
  * Inspired by this snippet by Peter Kahrel:
  * http://web.archive.org/web/20100807190517/http://forums.adobe.com/message/2869250#2869250
- * @version 23.5.29
+ * @version 26.11.30
  * @author Paul Chiorean <jpeg@basement.ro>
  * @license MIT
  * @param {string|string[]} message - Message to be displayed. Can be a string or a strings array.
@@ -12,9 +12,9 @@
  * @param {boolean} [showCompact=false] - If `true` duplicates are removed and the message is sorted. (Optional.)
  */
 function report(message, title, showFilter, showCompact) {
-	var ui, search, list;
+	var ui, search, list, listTop, searchWidth, searchHeight, searchTop, lastWidth, lastHeight, resizing;
 	if (message.constructor.name !== 'Array') message = message.split(/\r|\n/g);
-	ui = new Window('dialog', title || '');
+	ui = new Window('dialog', title || '', undefined, { resizeable: true });
 
 	// Compact: sort and remove duplicates
 	if (showCompact && message.length > 1) {
@@ -46,17 +46,20 @@ function report(message, title, showFilter, showCompact) {
 		};
 	}
 	list = ui.add('edittext', undefined, message.join('\n'), { multiline: true, scrolling: true, readonly: true });
+	list.alignment = [ 'fill', 'fill' ];
 	list.characters = (function () {
 		var width = 50;
 		for (var i = 0, n = message.length; i < n; width = Math.max(width, message[i].toString().length), i++);
 		return width - 10;
 	}());
-	list.minimumSize.width  = 100; list.maximumSize.width  = 1800;
-	list.minimumSize.height = 100; list.maximumSize.height = 1024;
+	list.minimumSize.width = 100;
+	list.minimumSize.height = 100;
 
 	// Actions
 	ui.actions = ui.add('group');
+		ui.actions.margins = 0;
 		ui.save = ui.actions.add('button { text: "Save" }');
+		ui.save.preferredSize = ui.save.minimumSize = ui.save.maximumSize = [ 80, 24 ];
 		ui.save.onClick = function () {
 			var file;
 			if (app.windows.length > 0 && app.activeDocument && app.activeDocument.saved)
@@ -71,18 +74,97 @@ function report(message, title, showFilter, showCompact) {
 			ui.close();
 		};
 		ui.actions.add('button { text: "Close", properties: { name: "ok" } }');
+		ui.actions.preferredSize = ui.actions.minimumSize = ui.actions.maximumSize = [ 160 + ui.actions.spacing, 24 ];
+		ui.actions.ok.preferredSize = ui.actions.ok.minimumSize = ui.actions.ok.maximumSize = [ 80, 24 ];
 		ui.actions.ok.active = true;
 
 	ui.onShow = function () {
+		listTop = list.location.y;
+		list.minimumSize.height = 0;
+		ui.minimumSize.width = Math.max(list.minimumSize.width, ui.actions.size.width)
+			+ ui.margins.left + ui.margins.right;
+		if (search) {
+			searchWidth = search.size.width;
+			searchHeight = search.size.height;
+			searchTop = search.location.y;
+			search.minimumSize = [ searchWidth, searchHeight ];
+			search.maximumSize.height = searchHeight;
+			ui.minimumSize.width = Math.max(ui.minimumSize.width, searchWidth + ui.margins.left + ui.margins.right);
+		}
+		ui.minimumSize.height = Math.max(125, listTop + 100 + ui.spacing + 24 + ui.margins.bottom);
+		center();
+		fitToScreen();
+		resize();
+		center();
+	};
+	ui.onResizing = ui.onResize = resize;
+
+	ui.show();
+
+	function center() {
 		if (app.windows.length > 0) {
 			ui.frameLocation = [
 				(app.activeWindow.bounds[1] + app.activeWindow.bounds[3] - ui.frameSize.width) / 2,
 				(app.activeWindow.bounds[0] + app.activeWindow.bounds[2] - ui.frameSize.height) / 2
 			];
 		}
-	};
+	}
 
-	ui.show();
+	// Fit the initial window to 80% of the primary screen; resizing is unconstrained
+	function fitToScreen() {
+		var screen, width, height, i;
+		try {
+			for (i = 0; i < $.screens.length; i++) {
+				screen = $.screens[i];
+				if (!screen.primary) continue;
+				width = Math.floor((screen.right - screen.left) * 0.8 - (ui.frameSize.width - ui.size.width));
+				height = Math.floor((screen.bottom - screen.top) * 0.8 - (ui.frameSize.height - ui.size.height));
+				if (width < ui.minimumSize.width || height < ui.minimumSize.height) return;
+				if (ui.size.width > width || ui.size.height > height) {
+					resizing = true;
+					try {
+						ui.size = [ Math.min(ui.size.width, width), Math.min(ui.size.height, height) ];
+					} finally {
+						resizing = false;
+					}
+				}
+				return;
+			}
+		} catch (e) {} // Leave the default size when the screen size can't be determined
+	}
+
+	function resize() {
+		var width, height, listWidth, listHeight, listLeft, constrained;
+		if (resizing) return;
+		resizing = true;
+		try {
+			width = Math.max(ui.size.width, ui.minimumSize.width);
+			height = Math.max(ui.size.height, ui.minimumSize.height);
+			constrained = ui.size.width !== width || ui.size.height !== height;
+			listWidth = width - ui.margins.left - ui.margins.right;
+			listHeight = height - listTop - ui.spacing - 24 - ui.margins.bottom;
+			listLeft = ui.margins.left;
+			if (constrained) ui.size = [ width, height ];
+			if (width === lastWidth && height === lastHeight && !constrained) return;
+			if (list.maximumSize.width < listWidth + (constrained ? 1 : 0))
+				list.maximumSize.width = listWidth + (constrained ? 1 : 0);
+			// Refresh the native text viewport after dragging past the window minimum.
+			if (constrained) list.bounds = [ listLeft, listTop, listLeft + listWidth + 1, listTop + listHeight + 1 ];
+			list.bounds = [ listLeft, listTop, listLeft + listWidth, listTop + listHeight ];
+			list.maximumSize.width = listWidth;
+			if (search) {
+				search.maximumSize.width = listWidth;
+				search.size = [ listWidth, searchHeight ];
+				search.location = [ listLeft, searchTop ];
+			}
+			ui.actions.size = [ 160 + ui.actions.spacing, 24 ];
+			ui.actions.location = [ (width - ui.actions.size.width) / 2, height - ui.margins.bottom - 24 ];
+			lastWidth = width;
+			lastHeight = height;
+		} finally {
+			resizing = false;
+		}
+	}
 
 	// https://stackoverflow.com/questions/2802341/javascript-natural-sort-of-alphanumerical-strings/2802804#2802804
 	function naturalSorter(as, bs) {
