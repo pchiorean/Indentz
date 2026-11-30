@@ -55,17 +55,21 @@ if (!(doc = app.activeDocument)) exit();
 // @include 'report.jsxinc';
 // @include 'unique.jsxinc';
 
-// @include 'log.jsxinc';
-
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Default layers');
 
 function main() {
+	var file, messages, oldActiveLayer, newLayer, tmpLayer, oldRedraw, rec, i;
 	var title = 'Add/merge layers';
 	var dataFileName = [ 'layers.tsv', 'layers.txt' ];
 	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
-	var file, messages, oldActiveLayer, newLayer, tmpLayer, i, rec;
 	var cancelled = false;
-	var oldRedraw;
+	var layerColors = (function () {
+		var colors = {};
+		var colorName;
+		for (colorName in UIColors) colors[colorName.toLowerCase().replace(/_/g, ' ')] = UIColors[colorName];
+		return colors;
+	}());
+	var patternCache = {};
 	var parsed = { header: [], data: [], errors: [] };
 	var data = { records: [], status: { info: [], warn: [], error: [] } };
 	var counter = { add: 0, merge: 0 };
@@ -74,46 +78,6 @@ function main() {
 		try { ret = !!doc.filePath; } catch (e) {}
 		return ret;
 	}());
-	var layerColors = {
-		'blue'       : UIColors.BLUE,
-		'black'      : UIColors.BLACK,
-		'brick red'  : UIColors.BRICK_RED,
-		'brown'      : UIColors.BROWN,
-		'burgundy'   : UIColors.BURGUNDY,
-		'charcoal'   : UIColors.CHARCOAL,
-		'cute teal'  : UIColors.CUTE_TEAL,
-		'cyan'       : UIColors.CYAN,
-		'dark blue'  : UIColors.DARK_BLUE,
-		'dark green' : UIColors.DARK_GREEN,
-		'fiesta'     : UIColors.FIESTA,
-		'gold'       : UIColors.GOLD,
-		'grass green': UIColors.GRASS_GREEN,
-		'gray'       : UIColors.GRAY,
-		'green'      : UIColors.GREEN,
-		'grid blue'  : UIColors.GRID_BLUE,
-		'grid green' : UIColors.GRID_GREEN,
-		'grid orange': UIColors.GRID_ORANGE,
-		'lavender'   : UIColors.LAVENDER,
-		'light blue' : UIColors.LIGHT_BLUE,
-		'light gray' : UIColors.LIGHT_GRAY,
-		'light olive': UIColors.LIGHT_OLIVE,
-		'lipstick'   : UIColors.LIPSTICK,
-		'magenta'    : UIColors.MAGENTA,
-		'ochre'      : UIColors.OCHRE,
-		'olive green': UIColors.OLIVE_GREEN,
-		'orange'     : UIColors.ORANGE,
-		'peach'      : UIColors.PEACH,
-		'pink'       : UIColors.PINK,
-		'purple'     : UIColors.PURPLE,
-		'red'        : UIColors.RED,
-		'sulphur'    : UIColors.SULPHUR,
-		'tan'        : UIColors.TAN,
-		'teal'       : UIColors.TEAL,
-		'violet'     : UIColors.VIOLET,
-		'white'      : UIColors.WHITE,
-		'yellow'     : UIColors.YELLOW
-	};
-	var patternCache = {};
 
 	if (!docHasPath && VERBOSITY > 1)
 		alert('Can\'t get document path.\nThe default layer substitution list will be used.');
@@ -206,8 +170,6 @@ function main() {
 			if (cancelled) break;
 			if (!(tmpLayer = doc.layers.item(rec.name)).isValid) continue;
 			if (tmpLayer.index < (doc.layers.length - 1)) {
-				log(tmpLayer.name, tmpLayer.index);
-				if (tmpLayer.name === '.template') exit();
 				tmpLayer.move(LocationOptions.AT_END);
 				if (VERBOSITY > 1) stat(data.status, rec.source, 'Moved \'' + tmpLayer.name + '\' at bottom.', 0);
 			}
