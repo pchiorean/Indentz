@@ -1,5 +1,5 @@
 /*
-	Release clip 26.3.10
+	Release clip 26.11.30
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Releases selected objects from their clipping frames.
@@ -52,8 +52,7 @@ function main() {
 	app.clipboardPreferences.pasteRemembersLayers = old.PRL;
 
 	function undoClip(container) {
-		var payload;
-		var objects = [];
+		var objects, payload;
 
 		if (container.pageItems.length === 0) return;
 
@@ -70,6 +69,7 @@ function main() {
 
 		// Extract payload
 		payload = container.pageItems[0].duplicate();
+		if (container.itemLayer.locked) container.itemLayer.locked = false;
 		payload.sendToBack(container);
 		container.remove();
 
