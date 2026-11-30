@@ -167,6 +167,21 @@
 - [`11/22`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-22&until=2026-11-22)
 	[`ref`](https://github.com/pchiorean/Indentz/commit/1c8037be8a38b45c1c093b9bfe081417bead4814)
 	**JoinDocs:** Removed some redundant steps
+- [`11/30`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-30&until=2026-11-30)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/1005de835b03f79e4bc26dfbd2e9da3085a8bd05)
+	**lib/progressBar:** Optimized speed by repainting less often and centering once
+- [`11/30`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-30&until=2026-11-30)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/80a39c19d7e79fbcb9e37dc9e193072a9a0ef4b2)
+	**AddLayers, AddSwatches:** Speed optimizations
+- [`11/30`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-30&until=2026-11-30)
+	[`fix`](https://github.com/pchiorean/Indentz/commit/326ebbd39beb5eba8d9d316dee82fab0a0dda266)
+	**AddSwatches:** Check for Esc before skipping swatches
+- [`11/30`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-30&until=2026-11-30)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/3fff80521efca440e850f7948a28cdeae701edc6)
+	**AddLayers:** `UIColors` list is now created dynamically
+- [`11/30`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-30&until=2026-11-30)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/e0cc012823d7abede151b848a728d3fb5896d7e3)
+	**lib/report:** The dialog is now resizable
 
 ## [Releases](https://github.com/pchiorean/Indentz/releases)
 
