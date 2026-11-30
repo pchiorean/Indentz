@@ -235,6 +235,10 @@ function main() {
 
 		// Merge variants
 		for (j = 0; j < colors.length; j++) {
+			if ((j & 31) === 0 && ScriptUI.environment.keyboardState.keyName === 'Escape') {
+				cancelled = true;
+				break;
+			}
 			c = colors[j];
 			if (!c || c === newSwatch) continue; // Skip merged colors and self
 			if (!colorNames[j]) continue; // Skip unnamed colors
@@ -252,10 +256,6 @@ function main() {
 				stat(data.status, rec.source,
 					'Could not merge \'' + c.name + '\' with \'' + newSwatch.name + '\'.'
 						+ ' Reason: ' + e.toString().replace(/\r|\n/g, '\u00B6'), 1);
-			}
-			if ((j & 31) === 0 && ScriptUI.environment.keyboardState.keyName === 'Escape') {
-				cancelled = true;
-				break;
 			}
 		}
 		return newSwatch;
