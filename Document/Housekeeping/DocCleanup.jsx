@@ -1,5 +1,5 @@
 ﻿/*
-	Document cleanup 26.6.26
+	Document cleanup 26.12.01
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Changes some settings, cleans up swatches/layers/pages and other things.
@@ -87,10 +87,14 @@ UndoModes.ENTIRE_SCRIPT, 'Clear transparency effects');
 
 progressBar.update();
 app.doScript(function () {
-	var swatch;
+	var swatch, group;
 	var swatches = doc.unusedSwatches;
 	while ((swatch = swatches.shift()))
 		if (swatch.name !== '') swatch.remove();
+
+	var groups = doc.colorGroups.everyItem().getElements();
+	while ((group = groups.shift()))
+		if (group.colorGroupSwatches.length === 0) group.remove();
 },
 ScriptLanguage.JAVASCRIPT, undefined,
 UndoModes.ENTIRE_SCRIPT, 'Delete unused swatches');
