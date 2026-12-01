@@ -1,8 +1,10 @@
+/* eslint-disable no-unused-vars */
+
 /**
  * Displays a message in a resizable, scrollable list with optional filtering and/or compact mode.
  * Inspired by this snippet by Peter Kahrel:
  * http://web.archive.org/web/20100807190517/http://forums.adobe.com/message/2869250#2869250
- * @version 26.11.30
+ * @version 26.12.1
  * @author Paul Chiorean <jpeg@basement.ro>
  * @license MIT
  * @param {string|string[]} message - Message to be displayed. Can be a string or a strings array.
@@ -11,6 +13,7 @@
  * are more than 20 lines; wildcards: `?` (any character), space and `*` (AND), `|` (OR). (Optional.)
  * @param {boolean} [showCompact=false] - If `true` duplicates are removed and the message is sorted. (Optional.)
  */
+
 function report(message, title, showFilter, showCompact) {
 	var ui, search, list, listTop, searchWidth, searchHeight, searchTop, lastWidth, lastHeight, resizing;
 	if (message.constructor.name !== 'Array') message = message.split(/\r|\n/g);
@@ -113,24 +116,22 @@ function report(message, title, showFilter, showCompact) {
 	// Fit the initial window to 80% of the primary screen; resizing is unconstrained
 	function fitToScreen() {
 		var screen, width, height, i;
-		try {
-			for (i = 0; i < $.screens.length; i++) {
-				screen = $.screens[i];
-				if (!screen.primary) continue;
-				width = Math.floor((screen.right - screen.left) * 0.8 - (ui.frameSize.width - ui.size.width));
-				height = Math.floor((screen.bottom - screen.top) * 0.8 - (ui.frameSize.height - ui.size.height));
-				if (width < ui.minimumSize.width || height < ui.minimumSize.height) return;
-				if (ui.size.width > width || ui.size.height > height) {
-					resizing = true;
-					try {
-						ui.size = [ Math.min(ui.size.width, width), Math.min(ui.size.height, height) ];
-					} finally {
-						resizing = false;
-					}
+		for (i = 0; i < $.screens.length; i++) {
+			screen = $.screens[i];
+			if (!screen.primary) continue;
+			width = Math.floor((screen.right - screen.left) * 0.8 - (ui.frameSize.width - ui.size.width));
+			height = Math.floor((screen.bottom - screen.top) * 0.8 - (ui.frameSize.height - ui.size.height));
+			if (width < ui.minimumSize.width || height < ui.minimumSize.height) return;
+			if (ui.size.width > width || ui.size.height > height) {
+				resizing = true;
+				try {
+					ui.size = [ Math.min(ui.size.width, width), Math.min(ui.size.height, height) ];
+				} finally {
+					resizing = false;
 				}
-				return;
 			}
-		} catch (e) {} // Leave the default size when the screen size can't be determined
+			return;
+		}
 	}
 
 	function resize() {
