@@ -195,6 +195,16 @@ Saves a TSV file compatible with [**AddSwatches**](#addswatches) containing the 
 
 <sub>_Document export and related._</sub>
 
+#### **BatchPackage**
+
+<sub>⌘ _Suggested shortcut:_ ⌃⌥⇧⌘P</sub>
+
+Batch packages all open `.indd` documents or all documents from a selected folder. Each document gets a folder containing the packaged `.indd`, linked graphics, available fonts and color profiles, plus an `.idml` and a preview PDF exported from the packaged document. Fonts and links on hidden layers are included.
+
+If fonts are unavailable or links are missing or inaccessible, a `Report.txt` is included in the package.
+
+💡 **Tip:** The script will display a report if run while holding down the **Ctrl** key.
+
 #### **QuickExport**
 
 <sub>⌘ _Suggested shortcut:_ ⌃E</sub>
@@ -307,7 +317,7 @@ Many scripts in this collection assume these settings as defaults because they s
 > **Preferences ‣ Units & Increments ‣ Other Units:** Stroke: Points\
 > **Preferences ‣ Grids:** Baseline Grid Color: R=230 G=230 B=230\
 > **Preferences ‣ Guides & Pasteboard:** Preview Background Color: Light Gray\
-> **Preferences ‣ Appereance of Black:** Overprint [Black] Swatch at 100%\
+> **Preferences ‣ Appereance of Black:** Overprint \[Black\] Swatch at 100%\
 > **Edit ‣ Transparency Blend Space:** Document CMYK\
 > **View:** Show Rulers\
 > **View ‣ Extras:** Show Frame Edges\
@@ -796,8 +806,8 @@ Special thanks to Adrian Frigioiu and others for bug reports and feedback.
 © 2020-2026 Paul Chiorean \<jpeg@basement.ro\>.\
 The code is released under the [MIT License](License.txt).
 
-<sub>Last updated: July 7, 2026</sub>
+<sub>Last updated: December 8, 2026</sub>
 
-[^1]: Releases may be old. The latest version is in the [dev](https://github.com/pchiorean/Indentz/tree/dev) branch, which is what I actually use, so it's relatively tested, but… beware. ;)
+[^1]: Releases _will_ be old. The latest version is in the [dev](https://github.com/pchiorean/Indentz/tree/dev) branch, which is what I actually use, so it's relatively tested, but… beware. ;)
 
 [^2]: The value is configurable by editing the constant `SNAP_PCT` from **fitTo()**.
