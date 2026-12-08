@@ -199,11 +199,11 @@ Saves a TSV file compatible with [**AddSwatches**](#addswatches) containing the 
 
 <sub>⌘ _Suggested shortcut:_ ⌃⌥⇧⌘P</sub>
 
-Batch packages all open `.indd` documents or all documents from a selected folder. Each document gets a folder containing the packaged `.indd`, linked graphics, available fonts and color profiles, plus an `.idml` and a preview PDF exported from the packaged document. Fonts and links on hidden layers are included.
+Batch packages all open `.indd` documents or all documents from a selected folder. Each document gets a folder containing the packaged `.indd`, linked graphics, available fonts and color profiles, plus an `.idml` and a preview PDF. Fonts and links on hidden layers are included.
 
-Open documents with unsaved changes and converted documents are saved before packaging; never-saved documents prompt for a save location. Open documents with missing assets remain open.
+Open documents with unsaved changes, converted documents and never-saved documents are saved before packaging. Open documents with missing assets remain open.
 
-If fonts are unavailable or links are missing or inaccessible, a `Report.txt` is included in the package.
+Hold **Opt/Alt** to package the documents directly into the selected destination, sharing `Links`, `Document fonts` and other asset folders. Asset name conflicts follow InDesign's native packaging behavior. IDMLs or PDFs are placed in their own folder when more than three of that type are exported, and missing-asset reports are named `<document>_Report.txt`.
 
 💡 **Tip:** The script will display a report if run while holding down the **Ctrl** key.
 
@@ -300,11 +300,11 @@ Many scripts in this collection assume these settings as defaults because they s
 <details><summary><strong>Preferences</strong></summary>
 
 **Application:**
-> **Preferences ‣ General:** Prevent Selection of Locked Objects\
 > **Preferences ‣ Display Performance:** Preserve Object-Level Display Settings\
 > **Preferences ‣ File Handling:** Always Save Preview Images with Documents\
-> **View ‣ Screen Mode:** Normal\
+> **Preferences ‣ General:** Prevent Selection of Locked Objects\
 > **View ‣ Grids & Guides:** Snap to Guides; Smart Guides\
+> **View ‣ Screen Mode:** Normal\
 > **Windows ‣ Layers:** Ungroup Remembers Layers; Paste Remembers Layers\
 > **Windows ‣ Objects & Layout ‣ Transform:** Reference Point: Center; Adjust Stroke Weight when Scaling; Adjust Effects when Scaling\
 > **Windows ‣ Output ‣ Preflight:** Off
@@ -312,17 +312,19 @@ Many scripts in this collection assume these settings as defaults because they s
 **Document:**
 > **Adjust Layout:** Off\
 > **Document Intent:** Print\
-> **Rulers:** Zero Point: Reset\
-> **Preferences ‣ Type:** Use Typographer's Quotes; Apply Leading to Entire Paragraphs\
-> **Preferences ‣ Units & Increments ‣ Keyboard Increments:** Cursor Key: 0.2 mm; Size/Leading: 0.5 pt; Baseline Shift: 0.1 pt; Kerning/Tracking: 5/1000 em\
-> **Preferences ‣ Units & Increments ‣ Ruler Units:** Origin: Spread; Units: Millimeters\
-> **Preferences ‣ Units & Increments ‣ Other Units:** Stroke: Points\
+> **Edit ‣ Transparency Blend Space:** Document CMYK\
+> **Preferences ‣ Appereance of Black:** Overprint \[Black\] Swatch at 100%\
+> **Preferences ‣ Composition ‣ Highlight:** Show Substituted Fonts; Show Substituted Glyphs\
+> **Preferences ‣ Composition ‣ Text Wrap:** Text Wrap Only Affects Text Beneath\
 > **Preferences ‣ Grids:** Baseline Grid Color: R=230 G=230 B=230\
 > **Preferences ‣ Guides & Pasteboard:** Preview Background Color: Light Gray\
-> **Preferences ‣ Appereance of Black:** Overprint \[Black\] Swatch at 100%\
-> **Edit ‣ Transparency Blend Space:** Document CMYK\
+> **Preferences ‣ Type:** Use Typographer's Quotes; Apply Leading to Entire Paragraphs\
+> **Preferences ‣ Units & Increments ‣ Keyboard Increments:** Cursor Key: 0.2 mm; Size/Leading: 0.5 pt; Baseline Shift: 0.1 pt; Kerning/Tracking: 5/1000 em\
+> **Preferences ‣ Units & Increments ‣ Other Units:** Stroke: Points\
+> **Preferences ‣ Units & Increments ‣ Ruler Units:** Origin: Spread; Units: Millimeters\
+> **Rulers:** Zero Point: Reset\
 > **View:** Show Rulers\
-> **View ‣ Extras:** Show Frame Edges\
+> **View ‣ Extras:** Show Frame Edges; Hide Alt Text Badge\
 > **View ‣ Grids & Guides:** Show Guides; Unlock Guides; Snap to Guides\
 > **Windows ‣ Color:** Fill: None; Stroke: None\
 > **Windows ‣ Effects:** Blending Mode: Normal; Opacity: 100%\
@@ -330,7 +332,6 @@ Many scripts in this collection assume these settings as defaults because they s
 > **Windows ‣ Pages:** Allow Document Pages to Shuffle\
 > **Windows ‣ Text Wrap:** No text wrap\
 > **Windows ‣ Type & Tables ‣ Paragraph:** Shading: Off
-
 </details>
 
 #### **DocCleanup**
