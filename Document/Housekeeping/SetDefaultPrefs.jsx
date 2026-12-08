@@ -1,5 +1,5 @@
 /*
-	Set default preferences 26.12.1
+	Set default preferences 26.12.8
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Sets opinionated default preferences. Preferences added after CS6 are
@@ -13,15 +13,15 @@
 // @includepath '.;./lib;../lib;../../lib';
 // @include 'report.jsxinc';
 
+var title = 'Set default preferences';
+var doc, appPreferences, docPreferences;
+var appStatus = { unavailable: [], applied: [] };
+var docStatus = { unavailable: [], applied: [] };
+var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
+
+// Application preferences
+
 app.doScript(function () {
-	var title = 'Set default preferences';
-	var doc, appPreferences, docPreferences;
-	var appStatus = { unavailable: [], applied: [] };
-	var docStatus = { unavailable: [], applied: [] };
-	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
-
-	// Application preferences
-
 	// Available in CS6
 	appPreferences = {
 		activeWindow: {
@@ -38,6 +38,7 @@ app.doScript(function () {
 		guidePreferences: { guidesSnapto: true },
 		preflightOptions: { preflightOff: true },
 		smartGuidePreferences: { enabled: true },
+		textWrapPreferences: { textWrapMode: TextWrapModes.NONE },
 		transformPreferences: {
 			adjustStrokeWeightWhenScaling: true,
 			whenScaling: WhenScalingOptions.APPLY_TO_CONTENT
@@ -50,9 +51,15 @@ app.doScript(function () {
 	setIfAvailable(app, 'generalPreferences.ungroupRemembersLayers', true, appStatus);
 	setIfAvailable(app, 'transformPreferences.adjustEffectsWhenScaling', true, appStatus);
 
-	if (!(doc = app.activeDocument)) { showReport(); return; }
+	if (app.documents.length === 0) { showReport(); exit(); }
+},
+ScriptLanguage.JAVASCRIPT, undefined,
+UndoModes.ENTIRE_SCRIPT, 'Set application preferences');
 
-	// Document preferences
+// Document preferences
+
+app.doScript(function () {
+	doc = app.activeDocument;
 
 	// Available in CS6
 	docPreferences = {
@@ -89,10 +96,13 @@ app.doScript(function () {
 		selection: [],
 		textPreferences: {
 			baselineShiftKeyIncrement: '0.1pt',
+			highlightSubstitutedFonts: true,
+			highlightSubstitutedGlyphs: true,
 			kerningKeyIncrement: 5,
 			leadingKeyIncrement: '0.5pt',
 			typographersQuotes: true,
-			useParagraphLeading: true
+			useParagraphLeading: true,
+			zOrderTextWrap: true
 		},
 		textWrapPreferences: { textWrapMode: TextWrapModes.NONE },
 		transparencyPreferences: { blendingSpace: BlendingSpace.CMYK },
@@ -121,65 +131,65 @@ app.doScript(function () {
 	setIfAvailable(doc, 'viewPreferences.showAltTextIcon', false, docStatus);
 
 	showReport();
-
-	function setIfAvailable(target, path, value, status) {
-		var parts = path.split('.');
-		var i;
-		for (i = 0; i < parts.length; i++) {
-			if (!target.reflect.find(parts[i])) {
-				if (VERBOSITY > 0) status.unavailable.push(formatPreference(path, value));
-				return;
-			}
-			if (i < parts.length - 1) target = target[parts[i]];
-		}
-		target[parts[parts.length - 1]] = value;
-		if (VERBOSITY > 1) status.applied.push(formatPreference(path, value));
-	}
-
-	function recordApplied(preferences, prefix, applied) {
-		var key, value, path;
-		for (key in preferences) {
-			if (!Object.prototype.hasOwnProperty.call(preferences, key)) continue;
-			value = preferences[key];
-			path = prefix + key;
-			if (value && value.constructor === Object) recordApplied(value, path + '.', applied);
-			else applied.push(formatPreference(path, value) + ' [CS6]');
-		}
-	}
-
-	function formatPreference(path, value) {
-		var values, i;
-		if (value && value.constructor === Array) {
-			values = [];
-			for (i = 0; i < value.length; i++) values.push(formatValue(value[i]));
-			return path + ' = [' + (values.length ? ' ' + values.join(', ') + ' ' : '') + ']';
-		}
-		return path + ' = ' + formatValue(value);
-	}
-
-	function formatValue(value) {
-		if (typeof value === 'string') return '\'' + value.replace(/\\/g, '\\\\').replace(/'/g, '\\\'') + '\'';
-		return String(value);
-	}
-
-	function showReport() {
-		var messages = [];
-		addSection('Application', appStatus);
-		addSection('Document', docStatus);
-		if (messages.length) report(messages, title, 'auto');
-
-		function addSection(name, status) {
-			if (!status.unavailable.length && !status.applied.length) return;
-			if (messages.length) messages.push('');
-			messages.push(name + ':');
-			for (var i = 0; i < status.applied.length; i++) messages.push('  ' + status.applied[i]);
-			if (status.unavailable.length) {
-				if (status.applied.length) messages.push('');
-				messages.push('  Not available:');
-				for (var j = 0; j < status.unavailable.length; j++) messages.push('    ' + status.unavailable[j]);
-			}
-		}
-	}
 },
 ScriptLanguage.JAVASCRIPT, undefined,
-UndoModes.ENTIRE_SCRIPT, 'Set preferences');
+UndoModes.ENTIRE_SCRIPT, 'Set document preferences');
+
+function setIfAvailable(target, path, value, status) {
+	var parts = path.split('.');
+	var i;
+	for (i = 0; i < parts.length; i++) {
+		if (!target.reflect.find(parts[i])) {
+			if (VERBOSITY > 0) status.unavailable.push(formatPreference(path, value));
+			return;
+		}
+		if (i < parts.length - 1) target = target[parts[i]];
+	}
+	target[parts[parts.length - 1]] = value;
+	if (VERBOSITY > 1) status.applied.push(formatPreference(path, value));
+}
+
+function recordApplied(preferences, prefix, applied) {
+	var key, value, path;
+	for (key in preferences) {
+		if (!Object.prototype.hasOwnProperty.call(preferences, key)) continue;
+		value = preferences[key];
+		path = prefix + key;
+		if (value && value.constructor === Object) recordApplied(value, path + '.', applied);
+		else applied.push(formatPreference(path, value) + ' [CS6]');
+	}
+}
+
+function formatPreference(path, value) {
+	var values, i;
+	if (value && value.constructor === Array) {
+		values = [];
+		for (i = 0; i < value.length; i++) values.push(formatValue(value[i]));
+		return path + ' = [' + (values.length ? ' ' + values.join(', ') + ' ' : '') + ']';
+	}
+	return path + ' = ' + formatValue(value);
+}
+
+function formatValue(value) {
+	if (typeof value === 'string') return '\'' + value.replace(/\\/g, '\\\\').replace(/'/g, '\\\'') + '\'';
+	return String(value);
+}
+
+function showReport() {
+	var messages = [];
+	addSection('Application', appStatus);
+	addSection('Document', docStatus);
+	if (messages.length) report(messages, title, 'auto');
+
+	function addSection(name, status) {
+		if (!status.unavailable.length && !status.applied.length) return;
+		if (messages.length) messages.push('');
+		messages.push(name + ':');
+		for (var i = 0; i < status.applied.length; i++) messages.push('  ' + status.applied[i]);
+		if (status.unavailable.length) {
+			if (status.applied.length) messages.push('');
+			messages.push('  Not available:');
+			for (var j = 0; j < status.unavailable.length; j++) messages.push('    ' + status.unavailable[j]);
+		}
+	}
+}
