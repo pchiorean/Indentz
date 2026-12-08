@@ -36,7 +36,7 @@ function BatchPackage() {
 	var title = 'Batch Package';
 	var VERBOSE = ScriptUI.environment.keyboardState.ctrlKey;
 	var folderMode = app.documents.length === 0;
-	var sourceFolder, destFolder, inputs, fileMessages, result, i;
+	var sourceFolder, destFolder, inputs, inputName, fileMessages, result, i;
 
 	if (folderMode) {
 		sourceFolder = Folder.selectDialog('Select source folder of InDesign documents');
@@ -75,19 +75,20 @@ function BatchPackage() {
 
 		for (i = 0; i < inputs.length; i++) {
 			fileMessages = [];
-			progressBar.msg(decodeURI(inputs[i].name));
+			inputName = decodeURI(inputs[i].name);
+			progressBar.msg(inputName);
 			try {
 				result = processDocument(inputs[i], folderMode, destFolder, preset, fileMessages);
-				if (result == null) {
-					if (VERBOSE) fileMessages.push(decodeURI(inputs[i].name) + ': Skipped; overwrite declined.');
+				if (result.skipped) {
+					if (VERBOSE) fileMessages.push(result.name + ': Skipped; overwrite declined.');
 				} else {
-					if (result) hasErrors = true;
+					if (result.hasIssues) hasErrors = true;
 					completed++;
-					if (VERBOSE) fileMessages.push(decodeURI(inputs[i].name) + ': Packaged.');
+					if (VERBOSE && !result.hasIssues) fileMessages.push(result.name + ': Packaged.');
 				}
 			} catch (e) {
 				hasErrors = true;
-				fileMessages.push(decodeURI(inputs[i].name) + ':\n   ERROR: ' + errorMessage(e));
+				fileMessages.push(inputName + ':\n   ERROR: ' + errorMessage(e));
 			}
 			if (fileMessages.length > 0) {
 				if (messages.length > 0) messages.push('');
@@ -152,17 +153,19 @@ function BatchPackage() {
 
 	function processDocument(input, isFolderMode, destination, pdfPreset, results) {
 		var doc = null;
-		var docName, packageFolder, packagedFile, issues, packaged, replace;
+		var docName, displayName, packageFolder, packagedFile, issues, packaged, replace;
 		var tempFolder = null;
 		var tempFile = null;
 		var failure = null;
 		var cleanupErrors = [];
 
 		try {
+			if (!isFolderMode) input = saveOpenDocument(input);
 			docName = input.name.replace(/\.indd$/i, '');
+			displayName = decodeURI(input.name);
 			packageFolder = new Folder(destination.fsName + '/' + docName);
 			replace = packageFolder.exists;
-			if (replace && !confirmOverwrite(packageFolder)) return null;
+			if (replace && !confirmOverwrite(packageFolder)) return { name: displayName, skipped: true };
 			if (isFolderMode) {
 				doc = app.open(input, false);
 			} else {
@@ -199,7 +202,7 @@ function BatchPackage() {
 				throw new Error('InDesign did not complete packageForPrint().');
 			if (issues.length > 0) {
 				renamePackageReport(packageFolder);
-				results.push(decodeURI(input.name) + ': missing assets (see Report.txt):');
+				results.push(displayName + ': Packaged, but assets are missing (see Report.txt):');
 				for (var i = 0; i < issues.length; i++) results.push('  ' + issues[i]);
 			}
 
@@ -239,7 +242,39 @@ function BatchPackage() {
 				+ (failure && cleanupErrors.length > 0 ? ' | ' : '')
 				+ cleanupErrors.join(' | '));
 		}
-		return issues.length > 0;
+		if (!isFolderMode && issues.length === 0) {
+			if (!input.isValid) throw new Error('The original document is no longer open.');
+			if (input.modified) throw new Error('The original document has new unsaved changes and was left open.');
+			input.close(SaveOptions.NO);
+		}
+		return { name: displayName, hasIssues: issues.length > 0 };
+	}
+
+	function saveOpenDocument(doc) {
+		var file, oldLevel;
+		if (doc.converted) {
+			doc = doc.save(new File(doc.filePath + '/' + doc.name));
+		} else if (!doc.saved) {
+			oldLevel = app.scriptPreferences.userInteractionLevel;
+			try {
+				app.scriptPreferences.userInteractionLevel = UserInteractionLevels.INTERACT_WITH_ALL;
+				file = new File(Folder.desktop.fsName + '/' + doc.name.replace(/\.indd$/i, '') + '.indd');
+				do {
+					file = file.saveDlg('Save the document before packaging', '*.indd');
+					if (!file) throw new Error('Save cancelled; document was not packaged.');
+					if (/\.indd$/i.test(file.name)) break;
+					file = new File(file.fsName + '.indd');
+				} while (file.exists);
+				doc = doc.save(file);
+			} finally {
+				app.scriptPreferences.userInteractionLevel = oldLevel;
+			}
+		} else if (doc.modified) {
+			doc.save();
+		}
+		if (!doc.saved || doc.modified)
+			throw new Error('The document could not be saved and was not packaged.');
+		return doc;
 	}
 
 	function confirmOverwrite(folder) {
@@ -285,9 +320,9 @@ function BatchPackage() {
 	}
 
 	function removePackageFolder(folder) {
+		var i;
 		var files = [];
 		var folders = [];
-		var i;
 		collect(folder);
 		for (i = 0; i < files.length; i++)
 			if (!files[i].remove()) throw new Error('Could not delete file: ' + files[i].fsName);
