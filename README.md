@@ -201,6 +201,8 @@ Saves a TSV file compatible with [**AddSwatches**](#addswatches) containing the 
 
 Batch packages all open `.indd` documents or all documents from a selected folder. Each document gets a folder containing the packaged `.indd`, linked graphics, available fonts and color profiles, plus an `.idml` and a preview PDF exported from the packaged document. Fonts and links on hidden layers are included.
 
+Open documents with unsaved changes and converted documents are saved before packaging; never-saved documents prompt for a save location. Open documents with missing assets remain open.
+
 If fonts are unavailable or links are missing or inaccessible, a `Report.txt` is included in the package.
 
 💡 **Tip:** The script will display a report if run while holding down the **Ctrl** key.
