@@ -1,6 +1,6 @@
 /**
  * Creates a palette with two progress bars and a message; the second bar (optional) may be used for microsteps.
- * @version 26.11.29
+ * @version 26.12.9
  * @author Paul Chiorean <jpeg@basement.ro>
  * @license MIT
  * @param {string} title - Palette title.
@@ -9,6 +9,7 @@
  */
 
 function ProgressBar(title, maxValue, maxWidth) {
+	var boundsLabel = 'Indentz.progressBar.bounds';
 	var pb = new Window('palette', title);
 	var updated = 0;
 	pb.bars = pb.add('group { margins: 0, orientation: "column", spacing: 1 }');
@@ -90,14 +91,17 @@ function ProgressBar(title, maxValue, maxWidth) {
 
 	// Show/center/update
 	function updatePB(force) {
-		var now;
+		var bounds, now;
 		if (!pb.visible) {
+			bounds = getWindowBounds();
 			pb.show();
-			if (app.windows.length > 0) {
+			if (bounds) {
 				pb.frameLocation = [
-					(app.activeWindow.bounds[1] + app.activeWindow.bounds[3] - pb.frameSize.width) / 2,
-					(app.activeWindow.bounds[0] + app.activeWindow.bounds[2] - pb.frameSize.height) / 2
+					(bounds[1] + bounds[3] - pb.frameSize.width) / 2,
+					(bounds[0] + bounds[2] - pb.frameSize.height) / 2
 				];
+			} else {
+				pb.center();
 			}
 			updated = new Date().getTime();
 			pb.update();
@@ -105,7 +109,28 @@ function ProgressBar(title, maxValue, maxWidth) {
 		}
 		now = new Date().getTime();
 		if (!force && now - updated < 100) return;
+		getWindowBounds();
 		updated = now;
 		pb.update();
+	}
+
+	function getWindowBounds() {
+		var activeWindow, bounds, i, savedBounds;
+		savedBounds = app.extractLabel(boundsLabel);
+		if (app.layoutWindows.length > 0) {
+			activeWindow = app.activeWindow;
+			if (activeWindow && activeWindow.isValid
+				&& activeWindow.constructor.name === 'LayoutWindow') {
+				bounds = activeWindow.properties.bounds;
+				if (savedBounds !== bounds.join(','))
+					app.insertLabel(boundsLabel, bounds.join(','));
+				return bounds;
+			}
+		}
+
+		if (!savedBounds) return null;
+		bounds = savedBounds.split(',');
+		for (i = 0; i < 4; i++) bounds[i] = Number(bounds[i]);
+		return bounds;
 	}
 }
