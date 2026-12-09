@@ -26,7 +26,7 @@
 	**fitTo:** Also return the fitted items as array (d'oh!)
 - [`02/01`](https://github.com/pchiorean/Indentz/commits/dev/?since=2025-02-01&until=2025-02-01)
 	[`upd`](https://github.com/pchiorean/Indentz/commit/52c5b0c94de3641bcdb40dc24737e6c5ea0cf89d)
-	**getPageItems:** Now will only get 1st level items
+	**lib/getPageItems:** Now will only get 1st level items
 - [`02/01`](https://github.com/pchiorean/Indentz/commits/dev/?since=2025-02-01&until=2025-02-01)
 	[`upd`](https://github.com/pchiorean/Indentz/commit/7abc92a6890ae8318b4537cd1f165f6c1ad13546)
 	**SplitSpreadsByLayers:** Tolerate slight spreads/layers mismatches
@@ -163,7 +163,7 @@
 	**JoinDocs:** After joining, we'll now remove all master leftovers ;)
 - [`11/22`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-22&until=2026-11-22)
 	[`upd`](https://github.com/pchiorean/Indentz/commit/9a1f0907568cb6d20a6c7a9f61a8f87db11a333e)
-	**OverrideMasterItems:** Override and also detach master pages
+	**OverrideMasterItems:** After override, also detach master pages
 - [`11/22`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-22&until=2026-11-22)
 	[`ref`](https://github.com/pchiorean/Indentz/commit/1c8037be8a38b45c1c093b9bfe081417bead4814)
 	**JoinDocs:** Removed some redundant steps
@@ -182,6 +182,30 @@
 - [`11/30`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-11-30&until=2026-11-30)
 	[`upd`](https://github.com/pchiorean/Indentz/commit/e0cc012823d7abede151b848a728d3fb5896d7e3)
 	**lib/report:** The dialog is now resizable
+- [`12/01`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-01&until=2026-12-01)
+	[`fix`](https://github.com/pchiorean/Indentz/commit/beeb1e387b74528e1c553aa11c04c6e05f67f0c0)
+	**Clip, ClipRelease:** Unlock target layer, if needed, before releasing clipped objects
+- [`12/01`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-01&until=2026-12-01)
+	[`new`](https://github.com/pchiorean/Indentz/commit/8a6f94bc303e080112fafd7a76bab36dca74f8dc)
+	**DocCleanup:** Now will also delete empty color groups
+- [`12/01`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-01&until=2026-12-01)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/c807f26fdc02397e94a1dd53d350109a47bfbd4b)
+	**SetDefaultPrefs:** Disabled alt text adornment icons (`showAltTextIcon`); added a report when using **Ctrl** key
+
+- [`12/09`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-09&until=2026-12-09)
+	[`new`](https://github.com/pchiorean/Indentz/commit/8a0cd9329aaed045d5e92755994b4178e8f1341c)
+	**TileAll:** Hold **Opt/Alt** to set all layout windows to the smallest fit-to-spread zoom
+- [`12/09`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-09&until=2026-12-09)
+	[`new`](https://github.com/pchiorean/Indentz/commit/fc9bd055ce2451221be46fbbcfec02b30b6cfc97)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/766785e0cc8d83ceb14184b88f845da7b55ea768)
+	[`new`](https://github.com/pchiorean/Indentz/commit/15f43b06c1d1d96344b1d2d8fcacce7326a19d8d)
+	**BatchPackage:** Added a script that packages open documents or a folder; hold **Opt/Alt** for flat packaging (common asset folders)
+- [`12/09`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-09&until=2026-12-09)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/f5ddfa31e913620cf18589e0688ce5ff6e810077)
+	**SetDefaultPrefs:** Added more settings and fixed some bugs
+- [`12/09`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-09&until=2026-12-09)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/3b6852fe39d16e9e38c0d88fe713715d341d574a)
+	**lib/progressBar:** When no documents are open, it will use the last known position
 
 ## [Releases](https://github.com/pchiorean/Indentz/releases)
 
