@@ -1,8 +1,11 @@
 /*
-	Batch package 26.12.8
+	Quick package 26.12.8
 	(c) 2026 Paul Chiorean <jpeg@basement.ro>
 
 	Packages open .indd documents or a folder.
+
+	Hold Opt/Alt to package the documents directly into the selected destination,
+	sharing 'Links', 'Document fonts' and other asset folders.
 
 	Released under MIT License:
 	https://choosealicense.com/licenses/mit/
@@ -30,12 +33,12 @@
 // @include 'progressBar.jsxinc';
 // @include 'report.jsxinc';
 
-app.doScript(BatchPackage, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'BatchPackage');
+app.doScript(QuickPackage, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'QuickPackage');
 
-function BatchPackage() {
-	var title = 'Batch Package';
-	var VERBOSE = ScriptUI.environment.keyboardState.ctrlKey; // Always show the final report
-	var ADV = ScriptUI.environment.keyboardState.altKey;      // Common asset folders, no per-document folders
+function QuickPackage() {
+	var title = 'Quick Package';
+	var VERBOSE = ScriptUI.environment.keyboardState.ctrlKey; // Ctrl: Show the final report
+	var ADV = ScriptUI.environment.keyboardState.altKey;      // Opt/Alt: Flat structure (common asset folders)
 	var folderMode = app.documents.length === 0;
 	var inputs, sourceFolder, destFolder, i;
 

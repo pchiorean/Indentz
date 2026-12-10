@@ -11,7 +11,6 @@ Name                             |     Fn | Description
 **AlignToT**                     |   Num8 | Aligns the selected objects to the top of the 'Align To' setting
 **AlignToTL**                    |   Num7 | Aligns the selected objects to the top-left of the 'Align To' setting
 **AlignToTR**                    |   Num9 | Aligns the selected objects to the top-right of the 'Align To' setting
-**BatchPackage**                 |  ⌃⌥⇧⌘P | Packages open documents or documents from a folder
 **Clip**                         |  Num\* | Clips selected objects in a clipping frame (or releases them if already clipped)
 **ClipRelease**                  | ⌃Num\* | Releases selected objects from their clipping frames
 **DocCleanup**                   |     F2 | Changes some settings, cleans up swatches/layers/pages and other things
@@ -56,6 +55,7 @@ Name                             |     Fn | Description
 **QR**                           |        | Adds a QR code to the current document or to a separate file
 **QRBatch**                      |        | Adds codes from a list to existing documents or to separate files, in batch mode
 **QuickExport**                  |     ⌃E | Exports open .indd documents or a folder with several configurable PDF presets
+**QuickPackage**                 |  ⌃⌥⇧⌘P | Packages open documents or documents from a folder
 **RemoveScriptLabels**           |        | Removes all script labels from all or selected objects
 **RemoveStyles**                 |        | Removes paragraph/character/object styles from all or selected objects
 **ReplaceFonts**                 |        | Replaces fonts from a substitution list
