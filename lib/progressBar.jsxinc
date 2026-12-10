@@ -1,6 +1,6 @@
 /**
  * Creates a palette with two progress bars and a message; the second bar (optional) may be used for microsteps.
- * @version 26.12.9
+ * @version 26.12.10
  * @author Paul Chiorean <jpeg@basement.ro>
  * @license MIT
  * @param {string} title - Palette title.
@@ -9,7 +9,6 @@
  */
 
 function ProgressBar(title, maxValue, maxWidth) {
-	var boundsLabel = 'Indentz.progressBar.bounds';
 	var pb = new Window('palette', title);
 	var updated = 0;
 	pb.bars = pb.add('group { margins: 0, orientation: "column", spacing: 1 }');
@@ -91,14 +90,14 @@ function ProgressBar(title, maxValue, maxWidth) {
 
 	// Show/center/update
 	function updatePB(force) {
-		var bounds, now;
+		var windowBounds, now;
 		if (!pb.visible) {
-			bounds = getWindowBounds();
+			windowBounds = getWindowBounds();
 			pb.show();
-			if (bounds) {
+			if (windowBounds) {
 				pb.frameLocation = [
-					(bounds[1] + bounds[3] - pb.frameSize.width) / 2,
-					(bounds[0] + bounds[2] - pb.frameSize.height) / 2
+					(windowBounds[1] + windowBounds[3] - pb.frameSize.width) / 2,
+					(windowBounds[0] + windowBounds[2] - pb.frameSize.height) / 2
 				];
 			} else {
 				pb.center();
@@ -116,6 +115,7 @@ function ProgressBar(title, maxValue, maxWidth) {
 
 	function getWindowBounds() {
 		var activeWindow, bounds, i, savedBounds;
+		var boundsLabel = 'Indentz.activeWindow.bounds';
 		savedBounds = app.extractLabel(boundsLabel);
 		if (app.layoutWindows.length > 0) {
 			activeWindow = app.activeWindow;
