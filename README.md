@@ -195,18 +195,6 @@ Saves a TSV file compatible with [**AddSwatches**](#addswatches) containing the 
 
 <sub>_Document export and related._</sub>
 
-#### **BatchPackage**
-
-<sub>⌘ _Suggested shortcut:_ ⌃⌥⇧⌘P</sub>
-
-Batch packages all open `.indd` documents or all documents from a selected folder. Each document gets a folder containing the packaged `.indd`, linked graphics, available fonts and color profiles, plus an `.idml` and a preview PDF. Fonts and links on hidden layers are included.
-
-Open documents with unsaved changes, converted documents and never-saved documents are saved before packaging. Open documents with missing assets remain open.
-
-Hold **Opt/Alt** to package the documents directly into the selected destination, sharing `Links`, `Document fonts` and other asset folders. Asset name conflicts follow InDesign's native packaging behavior. IDMLs or PDFs are placed in their own folder when more than three of that type are exported, and missing-asset reports are named `<document>_Report.txt`.
-
-💡 **Tip:** The script will display a report if run while holding down the **Ctrl** key.
-
 #### **QuickExport**
 
 <sub>⌘ _Suggested shortcut:_ ⌃E</sub>
@@ -268,6 +256,16 @@ Two workflows are available, with options organized into several categories:
 
 💡 **Tip:** Settings are automatically saved each time you run the script. However, holding the **Opt/Alt** key while clicking **Start** will prevent settings from updating during the current session.
 
+#### **QuickPackage**
+
+<sub>⌘ _Suggested shortcut:_ ⌃⌥⇧⌘P</sub>
+
+Batch packages all open `.indd` documents or all documents from a selected folder. Each document gets a folder containing the packaged `.indd`, linked graphics, available fonts and color profiles, plus an IDML and a preview PDF. Fonts and links on hidden layers are included. Open documents with unsaved changes, converted documents and never-saved documents are saved before packaging. Open documents with missing assets remain open.
+
+Hold **Opt/Alt** to package the documents directly into the selected destination, sharing their asset folders. IDMLs or PDFs are placed in their own folder when more than three of that type are exported.
+
+💡 **Tip:** The script will display a report if run while holding down the **Ctrl** key.
+
 #### **PrepareForExport**
 
 Hides all layers starting with either a dot or a hyphen, plus a hard-coded list of _do-not-print_ layers (see below). Additionally, it moves all page objects from **varnish**, **uv**, **foil**, **silver** and **white** to separate spreads and labels the spreads.
@@ -300,13 +298,15 @@ Many scripts in this collection assume these settings as defaults because they s
 <details><summary><strong>Preferences</strong></summary>
 
 **Application:**
+> **Export Adobe PDF ‣ General:** View PDF after Exporting: Off\
 > **Preferences ‣ Display Performance:** Preserve Object-Level Display Settings\
 > **Preferences ‣ File Handling:** Always Save Preview Images with Documents\
 > **Preferences ‣ General:** Prevent Selection of Locked Objects\
 > **View ‣ Grids & Guides:** Snap to Guides; Smart Guides\
 > **View ‣ Screen Mode:** Normal\
 > **Windows ‣ Layers:** Ungroup Remembers Layers; Paste Remembers Layers\
-> **Windows ‣ Objects & Layout ‣ Transform:** Reference Point: Center; Adjust Stroke Weight when Scaling; Adjust Effects when Scaling\
+> **Windows ‣ Objects & Layout ‣ Transform:** Adjust Stroke Weight when Scaling; Adjust Effects when Scaling\
+> **Windows ‣ Objects & Layout ‣ Transform:** Reference Point: Center\
 > **Windows ‣ Output ‣ Preflight:** Off
 
 **Document:**
