@@ -4,7 +4,7 @@
  * Displays a message in a resizable, scrollable list with optional filtering and/or compact mode.
  * Inspired by this snippet by Peter Kahrel:
  * http://web.archive.org/web/20100807190517/http://forums.adobe.com/message/2869250#2869250
- * @version 26.12.1
+ * @version 26.12.10
  * @author Paul Chiorean <jpeg@basement.ro>
  * @license MIT
  * @param {string|string[]} message - Message to be displayed. Can be a string or a strings array.
@@ -16,6 +16,7 @@
 
 function report(message, title, showFilter, showCompact) {
 	var ui, search, list, listTop, searchWidth, searchHeight, searchTop, lastWidth, lastHeight, resizing;
+	var windowBounds = getWindowBounds();
 	if (message.constructor.name !== 'Array') message = message.split(/\r|\n/g);
 	ui = new Window('dialog', title || '', undefined, { resizeable: true });
 
@@ -104,12 +105,35 @@ function report(message, title, showFilter, showCompact) {
 
 	ui.show();
 
+	function getWindowBounds() {
+		var activeWindow, bounds, i, savedBounds;
+		var boundsLabel = 'Indentz.activeWindow.bounds';
+		savedBounds = app.extractLabel(boundsLabel);
+		if (app.layoutWindows.length > 0) {
+			activeWindow = app.activeWindow;
+			if (activeWindow && activeWindow.isValid
+				&& activeWindow.constructor.name === 'LayoutWindow') {
+				bounds = activeWindow.properties.bounds;
+				if (savedBounds !== bounds.join(','))
+					app.insertLabel(boundsLabel, bounds.join(','));
+				return bounds;
+			}
+		}
+
+		if (!savedBounds) return null;
+		bounds = savedBounds.split(',');
+		for (i = 0; i < 4; i++) bounds[i] = Number(bounds[i]);
+		return bounds;
+	}
+
 	function center() {
-		if (app.windows.length > 0) {
+		if (windowBounds) {
 			ui.frameLocation = [
-				(app.activeWindow.bounds[1] + app.activeWindow.bounds[3] - ui.frameSize.width) / 2,
-				(app.activeWindow.bounds[0] + app.activeWindow.bounds[2] - ui.frameSize.height) / 2
+				(windowBounds[1] + windowBounds[3] - ui.frameSize.width) / 2,
+				(windowBounds[0] + windowBounds[2] - ui.frameSize.height) / 2
 			];
+		} else {
+			ui.center();
 		}
 	}
 
