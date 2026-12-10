@@ -1,6 +1,6 @@
 /*
-	Quick export 25.10.11
-	(c) 2021-2025 Paul Chiorean <jpeg@basement.ro>
+	Quick export 26.12.10
+	(c) 2021-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Exports open .indd documents or a folder with several configurable PDF presets.
 
@@ -25,8 +25,6 @@
 	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 	SOFTWARE.
 */
-
-/* eslint-disable max-depth */
 
 // @includepath '.;./lib;../lib;../../lib';
 // @include 'getFilesRecursively.jsxinc';
@@ -159,7 +157,6 @@ function QuickExport() {
 	app.generalPreferences.pageNumbering = PageNumberingOptions.ABSOLUTE;
 	app.scriptPreferences.measurementUnit = MeasurementUnits.MILLIMETERS;
 	app.scriptPreferences.userInteractionLevel = UserInteractionLevels.INTERACT_WITH_ALERTS;
-	app.pdfExportPreferences.viewPDF = false;
 
 	if (showDialog() === 1) {
 		time.stopwatchStart();
@@ -596,6 +593,7 @@ function QuickExport() {
 				app.pdfExportPreferences.includeSlugWithPDF = exp.slugArea.value;
 				app.pdfExportPreferences.exportReaderSpreads = exp.asSpreads.value;
 				app.pdfExportPreferences.exportLayers = exp.exportLayers.enabled && exp.exportLayers.value;
+				app.pdfExportPreferences.viewPDF = false;
 
 				// Custom DPI
 				if (exp.customDPI.isOn.value && app.pdfExportPreferences.colorBitmapSampling !== Sampling.NONE) {
@@ -629,16 +627,6 @@ function QuickExport() {
 					app.pdfExportPreferences.pageMarksOffset
 						= Math.min(app.pdfExportPreferences.bleedTop + 1, UnitValue('72 pt').as('mm'));
 				}
-
-				// Hack: Omit printer's marks if bleed is zero
-				// if ((doc.documentPreferences.documentBleedTopOffset
-				// 		+ doc.documentPreferences.documentBleedInsideOrLeftOffset
-				// 		+ doc.documentPreferences.documentBleedBottomOffset
-				// 		+ doc.documentPreferences.documentBleedOutsideOrRightOffset === 0)
-				// 		&& !app.pdfExportPreferences.includeSlugWithPDF) { // Include PM if user wants slug
-				// 	app.pdfExportPreferences.cropMarks = false;
-				// 	app.pdfExportPreferences.pageInformationMarks = false;
-				// }
 
 				// Hack: Don't include page information on pages with very small widths
 				if (pageRange === PageRange.ALL_PAGES) {
