@@ -1,5 +1,5 @@
 /*
-	Tile all 26.12.2
+	Tile all 26.12.10
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Invokes different window tiling options, depending on the current spread orientation.
@@ -36,5 +36,5 @@ if (ADV) {
 	minZoom = windows[0].zoomPercentage;
 	for (i = 1; i < windows.length; i++)
 		if (windows[i].zoomPercentage < minZoom) minZoom = windows[i].zoomPercentage;
-	for (i = 0; i < windows.length; i++) windows[i].zoomPercentage = minZoom;
+	app.layoutWindows.everyItem().zoomPercentage = minZoom;
 }
