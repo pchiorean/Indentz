@@ -1,5 +1,5 @@
 /*
-	Set default preferences 26.12.8
+	Set default preferences 26.12.10
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Sets opinionated default preferences. Preferences added after CS6 are
@@ -17,7 +17,7 @@ var title = 'Set default preferences';
 var doc, appPreferences, docPreferences;
 var appStatus = { unavailable: [], applied: [] };
 var docStatus = { unavailable: [], applied: [] };
-var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
+var VERBOSE = !!ScriptUI.environment.keyboardState.ctrlKey;
 
 // Application preferences
 
@@ -39,114 +39,116 @@ app.doScript(function () {
 		preflightOptions: { preflightOff: true },
 		smartGuidePreferences: { enabled: true },
 		textWrapPreferences: { textWrapMode: TextWrapModes.NONE },
+		interactivePDFExportPreferences: { viewPDF: false },
+		pdfExportPreferences: { viewPDF: false },
 		transformPreferences: {
 			adjustStrokeWeightWhenScaling: true,
 			whenScaling: WhenScalingOptions.APPLY_TO_CONTENT
 		}
 	};
 	app.properties = appPreferences;
-	if (VERBOSITY > 1) recordApplied(appPreferences, '', appStatus.applied);
+	if (VERBOSE) recordApplied(appPreferences, '', appStatus.applied);
 
 	// Added after CS6
 	setIfAvailable(app, 'generalPreferences.ungroupRemembersLayers', true, appStatus);
 	setIfAvailable(app, 'transformPreferences.adjustEffectsWhenScaling', true, appStatus);
-
-	if (app.documents.length === 0) { showReport(); exit(); }
 },
 ScriptLanguage.JAVASCRIPT, undefined,
 UndoModes.ENTIRE_SCRIPT, 'Set application preferences');
 
 // Document preferences
 
-app.doScript(function () {
-	doc = app.activeDocument;
+if (app.documents.length > 0) {
+		app.doScript(function () {
+		doc = app.activeDocument;
 
-	// Available in CS6
-	docPreferences = {
-		documentPreferences: {
-			allowPageShuffle: false,
-			preserveLayoutWhenShuffling: true,
-			intent: DocumentIntentOptions.PRINT_INTENT,
-			overprintBlack: true
-		},
-		gridPreferences: {
-			baselineColor: [ 230, 230, 230 ]
-			// gridColor: UIColors.LIGHT_GRAY
-		},
-		guidePreferences: {
-			guidesLocked: false,
-			guidesShown: true,
-			guidesSnapto: true
-		},
-		layoutAdjustmentPreferences: { enableLayoutAdjustment: false },
-		pageItemDefaults: {
-			fillColor: 'None',
-			fillTint: '-1',
-			nonprinting: false,
-			strokeColor: 'None',
-			strokeTint: '-1',
-			transparencySettings: {
-				blendingSettings: {
-					blendMode: BlendMode.NORMAL,
-					opacity: 100
+		// Available in CS6
+		docPreferences = {
+			documentPreferences: {
+				allowPageShuffle: false,
+				preserveLayoutWhenShuffling: true,
+				intent: DocumentIntentOptions.PRINT_INTENT,
+				overprintBlack: true
+			},
+			gridPreferences: {
+				baselineColor: [ 230, 230, 230 ]
+				// gridColor: UIColors.LIGHT_GRAY
+			},
+			guidePreferences: {
+				guidesLocked: false,
+				guidesShown: true,
+				guidesSnapto: true
+			},
+			layoutAdjustmentPreferences: { enableLayoutAdjustment: false },
+			pageItemDefaults: {
+				fillColor: 'None',
+				fillTint: '-1',
+				nonprinting: false,
+				strokeColor: 'None',
+				strokeTint: '-1',
+				transparencySettings: {
+					blendingSettings: {
+						blendMode: BlendMode.NORMAL,
+						opacity: 100
+					}
 				}
-			}
-		},
-		pasteboardPreferences: { previewBackgroundColor: UIColors.LIGHT_GRAY },
-		selection: [],
-		textPreferences: {
-			baselineShiftKeyIncrement: '0.1pt',
-			highlightSubstitutedFonts: true,
-			highlightSubstitutedGlyphs: true,
-			kerningKeyIncrement: 5,
-			leadingKeyIncrement: '0.5pt',
-			typographersQuotes: true,
-			useParagraphLeading: true,
-			zOrderTextWrap: true
-		},
-		textWrapPreferences: { textWrapMode: TextWrapModes.NONE },
-		transparencyPreferences: { blendingSpace: BlendingSpace.CMYK },
-		viewPreferences: {
-			cursorKeyIncrement: '0.2mm',
-			horizontalMeasurementUnits: MeasurementUnits.MILLIMETERS,
-			verticalMeasurementUnits: MeasurementUnits.MILLIMETERS,
-			showFrameEdges: true,
-			showRulers: true,
-			rulerOrigin: RulerOrigin.SPREAD_ORIGIN,
-			strokeMeasurementUnits: MeasurementUnits.POINTS,
-			textSizeMeasurementUnits: MeasurementUnits.POINTS,
-			typographicMeasurementUnits: MeasurementUnits.POINTS
-		},
-		zeroPoint: [ 0, 0 ]
-	};
-	doc.properties = docPreferences;
-	if (VERBOSITY > 1) recordApplied(docPreferences, '', docStatus.applied);
+			},
+			pasteboardPreferences: { previewBackgroundColor: UIColors.LIGHT_GRAY },
+			selection: [],
+			textPreferences: {
+				baselineShiftKeyIncrement: '0.1pt',
+				highlightSubstitutedFonts: true,
+				highlightSubstitutedGlyphs: true,
+				kerningKeyIncrement: 5,
+				leadingKeyIncrement: '0.5pt',
+				typographersQuotes: true,
+				useParagraphLeading: true,
+				zOrderTextWrap: true
+			},
+			textWrapPreferences: { textWrapMode: TextWrapModes.NONE },
+			transparencyPreferences: { blendingSpace: BlendingSpace.CMYK },
+			viewPreferences: {
+				cursorKeyIncrement: '0.2mm',
+				horizontalMeasurementUnits: MeasurementUnits.MILLIMETERS,
+				verticalMeasurementUnits: MeasurementUnits.MILLIMETERS,
+				showFrameEdges: true,
+				showRulers: true,
+				rulerOrigin: RulerOrigin.SPREAD_ORIGIN,
+				strokeMeasurementUnits: MeasurementUnits.POINTS,
+				textSizeMeasurementUnits: MeasurementUnits.POINTS,
+				typographicMeasurementUnits: MeasurementUnits.POINTS
+			},
+			zeroPoint: [ 0, 0 ]
+		};
+		doc.properties = docPreferences;
+		if (VERBOSE) recordApplied(docPreferences, '', docStatus.applied);
 
-	// Added after CS6
-	setIfAvailable(doc, 'adjustLayoutPreferences.allowFontSizeAndLeadingAdjustment', false, docStatus);
-	setIfAvailable(doc, 'adjustLayoutPreferences.allowLockedObjectsToAdjust', false, docStatus);
-	setIfAvailable(doc, 'adjustLayoutPreferences.enableAdjustLayout', false, docStatus);
-	setIfAvailable(doc, 'adjustLayoutPreferences.enableAutoAdjustMargins', false, docStatus);
-	setIfAvailable(doc, 'textDefaults.paragraphShadingOn', false, docStatus);
-	setIfAvailable(doc, 'viewPreferences.showAltTextIcon', false, docStatus);
+		// Added after CS6
+		setIfAvailable(doc, 'adjustLayoutPreferences.allowFontSizeAndLeadingAdjustment', false, docStatus);
+		setIfAvailable(doc, 'adjustLayoutPreferences.allowLockedObjectsToAdjust', false, docStatus);
+		setIfAvailable(doc, 'adjustLayoutPreferences.enableAdjustLayout', false, docStatus);
+		setIfAvailable(doc, 'adjustLayoutPreferences.enableAutoAdjustMargins', false, docStatus);
+		setIfAvailable(doc, 'textDefaults.paragraphShadingOn', false, docStatus);
+		setIfAvailable(doc, 'viewPreferences.showAltTextIcon', false, docStatus);
+	},
+	ScriptLanguage.JAVASCRIPT, undefined,
+	UndoModes.ENTIRE_SCRIPT, 'Set document preferences');
+}
 
-	showReport();
-},
-ScriptLanguage.JAVASCRIPT, undefined,
-UndoModes.ENTIRE_SCRIPT, 'Set document preferences');
+showReport();
 
 function setIfAvailable(target, path, value, status) {
 	var parts = path.split('.');
 	var i;
 	for (i = 0; i < parts.length; i++) {
 		if (!target.reflect.find(parts[i])) {
-			if (VERBOSITY > 0) status.unavailable.push(formatPreference(path, value));
+			if (VERBOSE > 0) status.unavailable.push(formatPreference(path, value));
 			return;
 		}
 		if (i < parts.length - 1) target = target[parts[i]];
 	}
 	target[parts[parts.length - 1]] = value;
-	if (VERBOSITY > 1) status.applied.push(formatPreference(path, value));
+	if (VERBOSE > 1) status.applied.push(formatPreference(path, value));
 }
 
 function recordApplied(preferences, prefix, applied) {
