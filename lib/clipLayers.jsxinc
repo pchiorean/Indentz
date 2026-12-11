@@ -1,0 +1,196 @@
+/**
+ * Clip layer and stacking metadata for Clip and ClipRelease.
+ * @version 26.12.11
+ * @author Paul Chiorean <jpeg@basement.ro>
+ * @author Claude Sonnet 5
+ * @license MIT
+*/
+
+// Capture each item's layer, before grouping forces them all onto one layer
+function rememberClipLayers(items) {
+	var i, layer, item;
+	var spread = items[0].parent;
+	var needed = {};
+	var layerIndexes = {};
+	var savedLayers = [];
+	var ids = {};
+
+	for (i = 0; i < items.length; i++) {
+		item = items[i];
+		if (!/spread/i.test(item.parent.constructor.name) || item.parent.id !== spread.id) return null;
+		ids['i' + item.id] = item.itemLayer.index;
+		needed['l' + item.itemLayer.index] = true;
+	}
+
+	for (i = 0; i < doc.layers.length; i++) {
+		if (!needed['l' + i]) continue;
+		layer = doc.layers[i];
+		layerIndexes['l' + i] = savedLayers.length;
+		savedLayers.push({
+			name: layer.name,
+			visible: layer.visible,
+			printable: layer.printable,
+			stack: []
+		});
+	}
+
+	for (i = 0; i < items.length; i++)
+		ids['i' + items[i].id] = layerIndexes['l' + ids['i' + items[i].id]];
+
+	return { count: items.length, grouped: items.length > 1, ids: ids, layers: savedLayers };
+}
+
+// Read the items' actual final order
+function finalizeClipLayers(data, container) {
+	var i, item, index, objects;
+	var itemData = [];
+	var layerData = [];
+
+	if (!data) return '';
+
+	objects = data.grouped ? container.pageItems.everyItem().getElements() : [ container ];
+	if (objects.length !== data.count) return '';
+
+	for (i = 0; i < objects.length; i++) {
+		item = objects[i];
+		index = data.ids['i' + item.id];
+		if (index === undefined) return '';
+		data.layers[index].stack.push(i);
+		itemData.push(index);
+	}
+
+	for (i = 0; i < data.layers.length; i++) {
+		item = data.layers[i];
+		layerData.push([
+			encodeURIComponent(item.name), Number(item.visible), Number(item.printable), item.stack.join('.')
+		].join(','));
+	}
+
+	return [ data.grouped ? 'group' : 'single', layerData.join(';'), itemData.join(',') ].join('|');
+}
+
+function readClipLayerMetadata(value) {
+	var i, entry, layerEntries, itemEntries, result;
+	var parts = value.split('|');
+
+	if (parts.length !== 3) return null;
+	result = { grouped: parts[0] === 'group', layers: [], items: [] };
+	layerEntries = parts[1].split(';');
+	itemEntries = parts[2].split(',');
+	for (i = 0; i < layerEntries.length; i++) {
+		entry = layerEntries[i].split(',');
+		result.layers.push({
+			name: decodeURIComponent(entry[0]),
+			visible: entry[1] === '1',
+			printable: entry[2] === '1',
+			stack: entry[3] ? entry[3].split('.') : []
+		});
+	}
+	for (i = 0; i < itemEntries.length; i++)
+		result.items.push({ layer: Number(itemEntries[i]) });
+
+	return result;
+}
+
+function prepareClipLayers(data) {
+	var i, j, layer, reference;
+	var needed = {};
+
+	for (i = 0; i < data.items.length; i++) needed['l' + data.items[i].layer] = true;
+
+	reference = null;
+	for (i = data.layers.length - 1; i >= 0; i--) {
+		if (!needed['l' + i]) continue;
+		layer = doc.layers.itemByName(data.layers[i].name);
+		if (!layer.isValid) continue;
+		if (reference && layer.index > reference.index) layer.move(LocationOptions.BEFORE, reference);
+		reference = layer;
+	}
+
+	for (i = data.layers.length - 1; i >= 0; i--) {
+		if (!needed['l' + i] || doc.layers.itemByName(data.layers[i].name).isValid) continue;
+		reference = null;
+		for (j = i + 1; j < data.layers.length; j++) {
+			if (!needed['l' + j]) continue;
+			layer = doc.layers.itemByName(data.layers[j].name);
+			if (layer.isValid) { reference = layer; break; }
+		}
+		layer = doc.layers.add({ name: data.layers[i].name });
+		if (reference) {
+			layer.move(LocationOptions.BEFORE, reference);
+		} else {
+			for (j = i - 1; j >= 0; j--) {
+				if (!needed['l' + j]) continue;
+				reference = doc.layers.itemByName(data.layers[j].name);
+				if (reference.isValid) break;
+			}
+			if (j >= 0) layer.move(LocationOptions.AFTER, reference);
+		}
+		layer.visible = data.layers[i].visible;
+		layer.printable = data.layers[i].printable;
+	}
+}
+
+function restoreClipStack(data, objects) {
+	var i, j, index, item, layer, reference, targetLayer;
+
+	for (i = 0; i < objects.length && i < data.items.length; i++) {
+		item = objects[i];
+		targetLayer = doc.layers.itemByName(data.layers[data.items[i].layer].name);
+		if (item.itemLayer.id !== targetLayer.id) item.itemLayer = targetLayer;
+	}
+
+	for (i = 0; i < data.layers.length; i++) {
+		layer = data.layers[i];
+		reference = null;
+		for (j = layer.stack.length - 1; j >= 0; j--) {
+			index = Number(layer.stack[j]);
+			item = objects[index];
+			if (!item) continue;
+			if (reference) item.bringToFront(reference);
+			reference = item;
+		}
+	}
+}
+
+function releaseClip(container, isClippingGroupRE) {
+	var i, layer, index, payload, objects, oldActiveLayer, source, data;
+	var value = container.extractLabel('clippedItemLayers');
+	var layers = [];
+
+	if (container.pageItems.length === 0) return;
+	source = container.pageItems[0];
+
+	if (value !== '') {
+		data = readClipLayerMetadata(value);
+		if (data && data.grouped && !isClippingGroupRE.test(source.name)) data = null;
+		if (data) for (i = 0; i < data.layers.length; i++) layers.push(data.layers[i].name);
+	}
+
+	oldActiveLayer = doc.activeLayer;
+	layer = container.itemLayer;
+	try {
+		if (layer.locked) layer.locked = false;
+		for (i = 0; i < layers.length; i++) {
+			index = doc.layers.itemByName(layers[i]);
+			if (index.isValid && index.locked) index.locked = false;
+		}
+		if (data) prepareClipLayers(data);
+
+		payload = source.duplicate();
+		payload.sendToBack(container);
+
+		if (isClippingGroupRE.test(payload.name) && (!data || data.grouped)) {
+			objects = payload.pageItems.everyItem().getElements();
+			payload.ungroup();
+			if (data) restoreClipStack(data, objects);
+			app.select(objects, SelectionOptions.ADD_TO);
+		} else {
+			if (data) restoreClipStack(data, [ payload ]);
+			app.select(payload, SelectionOptions.ADD_TO);
+		}
+		container.remove();
+	} finally {
+		if (oldActiveLayer.isValid) doc.activeLayer = oldActiveLayer;
+	}
+}
