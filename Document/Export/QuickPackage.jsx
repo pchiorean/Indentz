@@ -1,5 +1,5 @@
 /*
-	Quick package 26.12.8
+	Quick package 26.12.11
 	(c) 2026 Paul Chiorean <jpeg@basement.ro>
 
 	Packages open .indd documents or a folder.
@@ -40,15 +40,15 @@ function QuickPackage() {
 	var VERBOSE = ScriptUI.environment.keyboardState.ctrlKey; // Ctrl: Show the final report
 	var ADV = ScriptUI.environment.keyboardState.altKey;      // Opt/Alt: Flat structure (common asset folders)
 	var folderMode = app.documents.length === 0;
-	var inputs, sourceFolder, destFolder, i;
+	var docs, sourceFolder, destFolder, i;
 
 	if (folderMode) {
 		sourceFolder = Folder.selectDialog('Select source folder of InDesign documents');
 		if (!sourceFolder) return;
-		inputs = sourceFolder.getFiles(function (file) { return file instanceof File && /\.indd$/i.test(file.name); });
-		if (!inputs.length) { alert('No .indd files found in the selected folder.'); return; }
+		docs = sourceFolder.getFiles(function (file) { return file instanceof File && /\.indd$/i.test(file.name); });
+		if (!docs.length) { alert('No .indd files found in the selected folder.'); return; }
 	} else {
-		inputs = app.documents.everyItem().getElements();
+		docs = app.documents.everyItem().getElements();
 	}
 	destFolder = Folder.selectDialog('Select destination folder');
 	if (!destFolder) return;
@@ -63,8 +63,8 @@ function QuickPackage() {
 	var names = {};
 	var completed = 0;
 	var preset = makePDFPreset();
-	var progressBar = inputs.length > 1 ? new ProgressBar(title, inputs.length, 60) : null;
-	var exportFolders = inputs.length > 3;
+	var progressBar = docs.length > 1 ? new ProgressBar(title, docs.length, 60) : null;
+	var exportFolders = docs.length > 3;
 
 	app.scriptPreferences.userInteractionLevel = UserInteractionLevels.NEVER_INTERACT;
 	app.scriptPreferences.enableRedraw = false;
@@ -72,12 +72,12 @@ function QuickPackage() {
 	app.pdfExportPreferences.viewPDF = false;
 
 	try {
-		for (i = 0; i < inputs.length; i++) {
-			if (progressBar) progressBar.msg(decodeURI(inputs[i].name));
+		for (i = 0; i < docs.length; i++) {
+			if (progressBar) progressBar.msg(decodeURI(docs[i].name));
 			try {
-				if (processDocument(inputs[i])) completed++;
+				if (processDocument(docs[i])) completed++;
 			} catch (e) {
-				messages.push(decodeURI(inputs[i].name) + ': ERROR: ' + e.message);
+				messages.push(decodeURI(docs[i].name) + ': ERROR: ' + e.message);
 			}
 			if (progressBar) progressBar.update();
 		}
@@ -96,9 +96,9 @@ function QuickPackage() {
 		if (log.open('w')) { log.write(messages.join('\n')); log.close(); }
 	}
 	if (messages.length)
-		report(messages, title + ': ' + completed + '/' + inputs.length + ' completed', 'auto');
+		report(messages, title + ': ' + completed + '/' + docs.length + ' completed', 'auto');
 	else if (VERBOSE)
-		alert(title + '\n' + completed + '/' + inputs.length + ' documents packaged.');
+		alert(title + '\n' + completed + '/' + docs.length + ' documents packaged.');
 
 	function processDocument(input) {
 		var doc, base, name, packageFolder, issues, idml, pdf;
