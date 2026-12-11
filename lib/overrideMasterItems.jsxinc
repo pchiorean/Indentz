@@ -1,6 +1,5 @@
 function overrideMasterItems(spread) {
-	var page, oItem, oldC, newC, i, j;
-	var mItems = [];
+	var page, oItem, oldC, newC, mItems, i, j;
 
 	for (i = 0; i < spread.pages.length; i++) {
 		mItems = [];

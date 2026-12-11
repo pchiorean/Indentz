@@ -1,5 +1,5 @@
 /*
-	Join documents 26.11.22
+	Join documents 26.12.11
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Combines all open documents, sorted alphabetically.
@@ -17,11 +17,8 @@ if (app.documents.length < 2) exit();
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Join documents');
 
 function main() {
-	var target, doc, docName, spread, i;
-	var docs = [];
+	var target, doc, docs, docName, masters, newMaster, spread, spreads, i;
 	var docNames = [];
-	var masters = [];
-	var spreads = [];
 	var old = {
 		APS: undefined,
 		MU: app.scriptPreferences.measurementUnit,
@@ -56,7 +53,7 @@ function main() {
 	}
 
 	// Delete unused master spreads
-	var newMaster = target.masterSpreads.add();
+	newMaster = target.masterSpreads.add();
 	masters = target.masterSpreads.everyItem().getElements();
 	for (i = masters.length - 1; i >= 0; i--)
 		if (masters[i].isValid && masters[i] !== newMaster) masters[i].remove();
