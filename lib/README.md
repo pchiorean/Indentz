@@ -4,7 +4,7 @@ Various functions used in many scripts from this project, linked using the `#inc
 
     // @include '../lib/isInArray.jsxinc';
 
-## addGuide(_target, [layer], HorV, location, [label], [type]_)
+## addGuide(_target, \[layer\], HorV, location, \[label\], \[type\]_)
 
 Adds a custom ruler guide. I use it to make grids for several brands, for which I have a hard time remembering the properties of the different guide lines. With the `preset` parameter I can group guides in several types: symmetry axes, sections and subsections, product alignment and so on.
 
@@ -35,7 +35,13 @@ Sets a given text frame's vertical justification preference to align to bottom.
 
 ---
 
-## fitTo(_items, [scope], [target], [forced]_)
+## clipLayers
+
+Clip layer and stacking metadata helpers for **Clip** and **ClipRelease**.
+
+---
+
+## fitTo(_items, \[scope\], \[target\], \[forced\]_)
 
 Reframes the given items to the page/spread's _(scope)_ size/margins/visible area/bleed _(target)_. If an item is larger than the target, it will be reduced; if it is smaller but inside a 1% 'snap' area, it will be enlarged. Rectangular frames are simply reframed; rotated items, ovals, groups, etc. are inserted in a clipping frame that is reframed.
 
@@ -124,7 +130,7 @@ bounds[scope][target]; // [ 20, 20, 277, 400 ]
 
 ---
 
-## getFilesRecursively(_folder, [subfolders], [extension]_) ⇒ \{Array\}
+## getFilesRecursively(_folder, \[subfolders\], \[extension\]_) ⇒ \{Array\}
 
 Recursively get files from a folder and its subfolders.
 
@@ -184,7 +190,7 @@ setDropShadow(item2, shadow);
 
 ---
 
-## getPageItems(_name, [target], [layer]_) ⇒ \{Array\} of \{PageItems\}
+## getPageItems(_name, \[target\], \[layer\]_ ) ⇒ \{Array\} of \{PageItems\}
 
 Gets all page items with a specified name from a target (optional) and a layer (optional).
 
@@ -193,8 +199,8 @@ Gets all page items with a specified name from a target (optional) and a layer (
 |Name|Type|Default|Description|
 |:--:|:--:|:--:|--|
 |`name`|`string`||The name of the page item to search for. `<*>` matches all items.|
-|`[target]`|`object`|`app.activeDocument`|A container for page items. _(Optional)_|
-|`[layer]`|`layer`||Look only for objects from this layer. _(Optional)_|
+|`\[target\]`|`object`|`app.activeDocument`|A container for page items. _(Optional)_|
+|`\[layer\]`|`layer`||Look only for objects from this layer. _(Optional)_|
 
 **Returns:**
 
@@ -208,7 +214,7 @@ items = getPageItems('<EAN>', app.activeDocument.spreads[i]); // just from the s
 items = getPageItems('<*>', app.activeDocument.spreads[i], 'codes'); // all items from spread `i` and layer 'codes'
 ```
 
-## getTextFrames(_name, [target], [layer]_) ⇒ \{Array\} of \{TextFrames\} | false
+## getTextFrames(_name, \[target\], \[layer\]_ ) ⇒ \{Array\} of \{TextFrames\} | false
 
 Gets all text frames with a specified name from a target (optional) and a layer (optional).
 
@@ -217,8 +223,8 @@ Gets all text frames with a specified name from a target (optional) and a layer 
 |Name|Type|Default|Description|
 |:--:|:--:|:--:|--|
 |`name`|`string`||The name of the text frame to search for. `<*>` matches all items.|
-|`[target]`|`object`|`app.activeDocument`|A container for text frames. _(Optional)_|
-|`[layer]`|`layer`||Look only for objects from this layer. _(Optional)_|
+|`\[target\]`|`object`|`app.activeDocument`|A container for text frames. _(Optional)_|
+|`\[layer\]`|`layer`||Look only for objects from this layer. _(Optional)_|
 
 **Returns:**
 
@@ -247,7 +253,7 @@ $.evalFile(File(getScriptsFolder() + 'script.jsxinc'));
 
 ---
 
-## isInArray(_searchValue, array, [isCaseSensitive]_) ⇒ \{Boolean\}
+## isInArray(_searchValue, array, \[isCaseSensitive\]_) ⇒ \{Boolean\}
 
 Matches a string against elements of an array, using wildcards.
 
@@ -271,7 +277,7 @@ isInArray(searchValue, array) // True: matches 2nd array element
 
 ---
 
-## log(_[directive]_, _message_)
+## log(_\[directive\]_, _message_)
 
 Appends a debugging line to a file saved on the desktop with the name of the running script (e.g., `active-script.log`), containing a timestamp, a stack trace, and a message.
 
@@ -306,7 +312,7 @@ log('+', 'Records: ' + data.length, 'Layouts: ' + layouts.length);
 
 ---
 
-## moveToLayer(_item, layer, [position]_)
+## moveToLayer(_item, layer, \[position\]_)
 
 Moves an item to another layer, optionally sending it to the front or back.
 
@@ -487,7 +493,7 @@ See, for example, `AddSwatches.jsx` for an actual implementation.
 
 There are some additional functions in this file, one being:
 
-### getDataFile(_file, [skipLocal]_) ⇒ \{File\} | undefined
+### getDataFile(_file, \[skipLocal\]_) ⇒ \{File\} | undefined
 
 Gets the first occurrence of a file from a list of predefined folders.
 
@@ -521,7 +527,7 @@ The first occurrence of `file`, first searching for a _local_ one (in the curren
 
 Creates a palette with two progress bars and a message; the second bar may be used for microsteps (optional).
 
-### var pb = new ProgressBar(_title, maxValue, [maxWidth]_)
+### var pb = new ProgressBar(_title, maxValue, \[maxWidth\]_)
 
 Initializes the palette. On creation you can set `maxWidth` to accomodate a given message length; if omitted, no message is shown (aka _mini mode_). The secondary progress bar is hidden by default.
 
@@ -533,7 +539,7 @@ Initializes the palette. On creation you can set `maxWidth` to accomodate a give
 |`maxValue`|`number`|The number of steps for the main progress bar.|
 |`[maxWidth]`|`number`|Maximum message length in characters. If omitted, no message is shown (mini mode). _(Optional)_|
 
-### pb.msg(_[message]_) *(Optional)*
+### pb.msg(_\[message\]_) *(Optional)*
 
 Updates the message. If omitted, the previous message is cleared.
 
@@ -665,7 +671,7 @@ replaceSwatch([ 'Red', 'C=0 M=100 Y=100 K=0' ], 'Blue', [ 100, 70, 0, 0 ]);
 
 ---
 
-## replaceText(_findWhat, changeTo, [caseSensitive], [wholeWord], [target]_) ⇒ \{Number\}
+## replaceText(_findWhat, changeTo, \[caseSensitive\], \[wholeWord\], \[target\]_) ⇒ \{Number\}
 
 Replaces a text with a new one.
 
@@ -691,7 +697,7 @@ replaceText(TXT.EN.HL, TXT.LOC[i].HL, false, true, app.activeDocument.spreads[i]
 
 ---
 
-## report(_message, title, [showFilter], [showCompact]_)
+## report(_message, title, \[showFilter\], \[showCompact\]_)
 
 Displays a message in a resizable, scrollable list with optional filtering and/or compact mode.
 Inspired by [this](http://web.archive.org/web/20100807190517/http://forums.adobe.com/message/2869250#2869250) snippet by Peter Kahrel.
