@@ -62,7 +62,7 @@ Name                             |     Fn | Description
 **ReplaceLinks**                 |    ⌥F8 | Replaces document links from a substitution list
 **ReplaceTextSnippets**          |    ⌥F6 | Replaces text snippets from a substitution list
 **ResetAlignTo**                 |  ⌃Num0 | Resets the 'Align To' setting to default
-**ResetLayers**                  |        | Resets the visible/printable/locked state of document layers
+**ResetLayers**                  |        | Resets the color and visible/printable/locked state of document layers
 **ScaleToPageMargins**           |    ⌥F5 | Scales the selected objects to the page margins
 **ScaleToPageMarginsH**          |   ⌥⌘F5 | Scales the selected objects to the page top/bottom margins
 **ScaleToPageMarginsW**          |        | Scales the selected objects to the page left/right margins

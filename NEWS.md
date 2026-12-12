@@ -14,6 +14,13 @@ Simplified the folder scheme to only three categories (**Document**, **Objects**
 
 #### Assets
 
+- **AddLayers, AddSwatches:**
+  - Speed optimizations.
+
+- **DocCleanup:**
+  - Now will also remove empty color groups.
+  - When trimming the trailing whitespace, it will use GREP matching; that fixes some unneeded restyling.
+
 - **SwatchesCleanup:**
   - Unnamed colors were added by calling the menu **Add Unnamed Colors** by name, which varies depending on the application language; fixed.
 
@@ -29,6 +36,9 @@ Simplified the folder scheme to only three categories (**Document**, **Objects**
   - Manually entered suffixes weren't processed to remove text after '+'; fixed.
   - Fixed a bug related to page numbering (will always use Absolute Numbering).
 
+- `new` **QuickPackage:**
+  - Added a script that packages all open documents or a selected folder; hold **Opt/Alt** for flat packaging (will use common asset folders).
+
 #### Housekeeping
 
 - **DocCleanup:**
@@ -36,10 +46,13 @@ Simplified the folder scheme to only three categories (**Document**, **Objects**
   - Empty frames on the dielines layers were converted to graphic frames; fixed.
 
 - `new` **OverrideMasterItems:**
-  - A new script that overrides master items on every page.
+  - A new script that overrides master items on every page and removes all masters.
 
 - **SetDefaultPrefs:**
-  - Sets **Appearance of Black** to overprint '[Black]' swatch at 100%.
+  - Sets **Appearance of Black** to overprint '\[Black\]' swatch at 100%.
+  - Disabled the annoying alt text adornment icons.
+  - Disabled opening of PDFs after export, and some more settings.
+  - Added a report when using **Ctrl** key.
 
 #### Layout
 
@@ -52,7 +65,7 @@ Simplified the folder scheme to only three categories (**Document**, **Objects**
 #### Pagination
 
 - **JoinDocs:**
-  - Before joining open documents, all master items will be overriden on every page.
+  - Master items will be overriden on every page and all masters will be removed.
 
 - `new` **ShowOrHideOptions:**
   - A new script that shows or hides option-specific layers (see **SplitSpreadsByOptions**).
@@ -60,20 +73,38 @@ Simplified the folder scheme to only three categories (**Document**, **Objects**
 - `new` **SortSpreadsByRatio:**
   - A new script that sorts the spreads of the active document by ratio.
 
+- **SplitDocBySpreads:**
+  - Removed the user prompt for a list of suffixes; now it splits the spreads without interaction, using a sequencial naming.
+
 - **SplitSpreadsByOptions:**
-  - `brk` You can now have any number of option-specific layers (e.g., layers for different languages). These options are autodetected from layer names; just use a colon (':') to add them with this format: `<layer name>:<option>` – for example, **language:de_CH**, **language:fr_CH**, **language:it_CH** for Swiss German, French, and Italian options.
+  - `brk` You can now have any number of option-specific layers (e.g., layers for different languages). These options are autodetected from layer names; just use a colon (':') to add them with this format: `<layer name>:<option>` – for example, **locale: de-CH**, **locale: fr-CH**, **locale: it-CH** for Swiss German, French, and Italian options.
+
+#### Zoom
+
+- **TileAll:**
+
+  - `new` Hold **Opt/Alt** to set all layout windows to the smallest fit-to-spread zoom.
+  - Fixed a bug when applying fit-to-spread zoom to all spreads.
 
 ### Objects
 
 #### Clip
 
 - **Clip/ClipRelease:**
-  - Clipped objects will now be released on the original layers.
+  - `new` Added an optional 'grid mode' when using **Opt/Alt** (useful when you want to temporarily clip something)
+  - Clipped objects will now be released on the original layers, creating them if necessary.
+  - Fixed a bug when restoring objects to existing locked layers.
 
 #### Fit
 
 - **TextAutosize:**
   - Text frames with color fill applied are now skipped.
+
+### Other
+
+- The progress bar will be more reliably placed in the center of the screen. It will also run faster by repainting less often.
+- The report dialog is now resizable and will also prefer the center of the screen.
+- Many bug fixes and tweaks, too many to be mentioned here.
 
 For other changes not mentioned here see the full [changelog](https://github.com/pchiorean/Indentz/blob/XXXXXXX/CHANGELOG.md).
 
@@ -208,7 +239,7 @@ Also, since there are quite a lot of files, I've organized them into a new schem
   - The code text now defaults to the filename.
 
 - **QR, QRBatch:**
-  - Fixed document path detection for '[Converted]' documents.
+  - Fixed document path detection for '\[Converted\]' documents.
   - The fill and stroke were using document defaults; now are set explicitly.
 
 ### Other
@@ -225,12 +256,17 @@ For other changes not mentioned here see the full [changelog](https://github.com
 - **DefaultPrefs:**
   - The default text wrap mode is now off.
   - Removed color profile settings.
+
 - **DocCleanup:**
   - Empty frames from '.guides' are protected from deletion.
   - Added '.segmentation' to 'Show/hide layers' list.
+
 - Added **DumpLinks:** Saves document's links to a TSV file compatible with **ReplaceLinks**.
+
 - **ReplaceLinks:** Improved reports (shown when run with **Ctrl** key pressed).
+
 - **ReplaceSnippets:** **Find/Change** settings are now cleared when script finishes.
+
 - **SwatchesCleanup:** Moved deletion of unused swatches as the last step.
 
 ### Fit
@@ -246,7 +282,9 @@ For other changes not mentioned here see the full [changelog](https://github.com
   - Added an option to automatically upgrade documents from previous versions of InDesign.
   - `hack` There is a hack that automatically appends the names of technical layers like 'dielines,' 'varnish,' etc., to the suffix; unfortunately it used to add them even if the layers were not actually exported. Fixed.
   - If you keep the **Opt/Alt** key pressed while clicking **Start**, the script will run without saving the settings.
+
 - **Hide/ShowDNPLayers, PrepareForExport:** Tweaked the internal list of _do-not-print_ layers.
+
 - **PrepareForExport:** No longer creates an 'info' layer if not actually needed.
 
 ### View
@@ -274,8 +312,11 @@ For other changes not mentioned here see the full [changelog](https://github.com
 ### Cleanup
 
 - **DefaultPrefs:** Changed **General ‣ Object Editing ‣ When Scaling** to **Apply to Content**.
+
 - **DefaultLayers:** You can now order layers to `top` or `bottom` using these keywords.
+
 - **DocCleanup:** Minor tweaks and fixes.
+
 - **RemoveScriptLabels:** Renamed from **misc/LabelsCleanup**.
 
 ### Export
@@ -291,6 +332,7 @@ For other changes not mentioned here see the full [changelog](https://github.com
 ### View
 
 - **ZoomToSelection/Spreads:** When zooming to page include the slug if preview mode is off.
+
 - Added **ZoomTo300Percent:** Zooms the current view to 300%.
 
 ### Misc
@@ -302,13 +344,19 @@ For other changes not mentioned here see the full [changelog](https://github.com
 ## What's new in [22.11.10](https://github.com/pchiorean/Indentz/releases/tag/22.11.10)
 
 ### Cleanup
+
 - Added **BreakLinkToStyles:** Unnaplies paragraph/character/object styles from all or selected objects.
+
 - Added **DumpLayers:** Saves a TSV file with the properties of the active document layers (compatible with **DefaultLayers**).
+
 - **DefaultPrefs:** Preferences are now applied in two steps: application/document.
+
 - **DocCleanup:** Reinstated conversion of empty text frames to generic frames, but only when they are not auto-sized.
+
 - Renamed **SwatchesSave** to **DumpSwatches**.
 
 ### Export
+
 - **QuickExport:**
   - Custom bleed is now imported when defined in the PDF preset.
   - Document layers will be restored to initial status after export.
@@ -318,12 +366,15 @@ For other changes not mentioned here see the full [changelog](https://github.com
   - When the PDF preset is set to preserve original resolution the DPI option is now disabled.
 
 ### Misc
+
 - Added **EAN:** Embeds an EAN code in the selected frame or adds it to a new page.
+
 - **QR:**
   - Switched uppercase and white label options.
   - Set label leading to 100%.
 
 ### Other
+
 - Dialogs are centered in the InDesign window.
 
 For other fixes and improvements not mentioned here see the full [changelog](https://github.com/pchiorean/Indentz/blob/d1655f41251d1bcf639b445e79fead3aff71f7bb/docs/CHANGELOG.md).
@@ -331,64 +382,83 @@ For other fixes and improvements not mentioned here see the full [changelog](htt
 ## What's new in [22.9.25](https://github.com/pchiorean/Indentz/releases/tag/22.9.25)
 
 ### Cleanup
+
 - **DefaultSwatches:** You can now cancel by pressing 'Esc'.
+
 - **DocCleanup:** No longer converts empty text frames to generic frames.
+
 - **ReplaceLinks:**
-  - Fixed an error for names containing `%`.
+  - Fixed an error for names containing '%'.
   - You can now cancel relinking by pressing 'Esc'.
+
 - **SwatchesSave:** Changed the TSV encoding to UTF-8 to preseve swatch names using non-ASCII characters.
 
 ### Export
+
 - **QuickExport:** Cosmetic tweaks to 'Export in subfolders' description.
 
 ### File
+
 - **SpreadsToFiles:** Cosmetic tweaks to the prompt text.
 
 ### View
+
 - **ZoomTo...:**
   - Tweaked the zoom factor (fits a square page to 90% of 'Fit Page in Window').
   - Refactored to use similar code.
 
 ### Other
+
 - All scripts that use TSVs as input:
   - Added an `@includepath` statement which sets a reference path to which subsequent relative paths will refer.
   - You can now use relative paths for both `@include` and `@includepath`: thus, a path may be an absolute path, one relative to the current data file, or a path relative to a reference path, if defined by a previous `@includepath` statement.
-  - Changed data files extension to `.tsv` (it still looks for `.txt` as fallback).
-  - Added support for comments at the end of lines (everything after a `#` is ignored).
+  - Changed data files extension to '.tsv' (it still looks for '.txt' as fallback).
+  - Added support for comments at the end of lines (everything after a '#' is ignored).
+
 - Activated auto filtering to the status report for scripts that need it.
 
 ## What's new in [22.8.22](https://github.com/pchiorean/Indentz/releases/tag/22.8.22)
 
 ### Cleanup
-- **DefaultPrefs:** Changed baseline grid color to a lighter grey (`230,230,230`).
-- **DefaultSwatches:** Added `/` to the list of values separators (thus, you can write values as `34 42 23 5`, `34|42|23|5`, or `34/42/23/5`).
+
+- **DefaultPrefs:** Changed baseline grid color to a lighter grey ('230,230,230').
+
+- **DefaultSwatches:** Added '/' to the list of values separators (thus, you can write values as '34 42 23 5', '34|42|23|5', or '34/42/23/5').
+
 - **DocCleanup:**
-  - Items on `dielines` layer will not be converted to graphic frames.
-  - Also locked the `varnish` layer.
+  - Items on 'dielines' layer will not be converted to graphic frames.
+  - Also locked the 'varnish' layer.
+
 - **ReplaceSnippets:** Fixed a replacement quirk.
+
 - **SwatchesSave:** Will no longer open the TSV file after export.
+
 - Improved info/error reporting.
 
 ### Export
+
 - **QuickExport:**
   - `new` Added a resolution field; bumped settings version.
   - Input/output folder fields are now editable (in a future version it will also create the output folder if it doesn't exist).
   - The titlebar and the 'Start' button help tip will display the errors that prevent the script from running.
   - Added a preset help tip that shows the selected preset settings.
-  - `hack` Will show/hide layers starting with a dot when using a `preview`/`print` suffix (aka DNP layers).
-  - `hack` When exporting with a `print` suffix, will append `+diecut` if documents have a `dielines` layer.
+  - `hack` Will show/hide layers starting with a dot when using a 'preview'/'print' suffix (aka DNP layers).
+  - `hack` When exporting with a 'print' suffix, will append '+diecut' if documents have a 'dielines' layer.
 
 - **PrepareForExport:** Dielines are no longer moved to separate page.
 
 ### File
-- **SpreadsToFiles:** `new` Added a custom positioning placeholder character – if the filename contains a `#`, the index will be placed in that position.
+
+- **SpreadsToFiles:** `new` Added a custom positioning placeholder character – if the filename contains a '#', the index will be placed in that position.
 
 ### Fit
-- Protected the `<visible area>` frames and items on `dielines` layer from reframing (they *will* reframe in enforced mode).
+
+- Protected the '\<visible area\>' frames and items on 'dielines' layer from reframing (they *will* reframe in enforced mode).
 
 ### Other
+
 - Added a button for saving the reports to file.
-- Relaxed the list of invalid filename characters (`<` `>` `:` `"` `\` `/` `\` `|` `?` `*`).
+- Relaxed the list of invalid filename characters ('<, >, :, ", \\, /, \, |, ?, *').
 - Enforced straight corners to new rectangles and text frames.
 - Added an `#includepath` directive with a list of fallback folders.
 

@@ -1,6 +1,6 @@
 # Indentz
 
-This is a collection of InDesign scripts that I use to improve my DTP workflow, which often involves repetitive, tedious, or time-consuming tasks. Designed primarily for single-page documents rather than long, text-heavy ones, these simple scripts run with minimal user interaction (except for essential warnings) and are designed to be triggered via [keyboard shortcuts](https://creativepro.com/assigning-keyboard-shortcuts-scripts/). Tested in Adobe InDesign CC 2020–2026 on Mac.
+This is a collection of InDesign scripts that I use to improve my DTP workflow, which often involves repetitive, tedious, or time-consuming tasks. Designed primarily for single-page documents rather than long, text-heavy ones, these simple scripts run with minimal user interaction (except for essential warnings) and are designed to be triggered via [keyboard shortcuts](https://creativepro.com/assigning-keyboard-shortcuts-scripts/). Tested in Adobe InDesign CC 2020–2027 on Mac.
 
 I'm a graphic designer, not a programmer (I started doing this at the beginning of the Covid-19 pandemic), so be prepared for some bugs and oversights (please create an [issue](https://github.com/pchiorean/Indentz/issues) if you encounter one, though!).
 
@@ -27,8 +27,6 @@ These TSV data files can have several non-standard features that will confuse Ex
 </details>
 
 **Visible area** or **Safety area:** These are frames used to visually mark the visible part of a layout or its safety/type area; several scripts use them as reference for certain actions. The frames can be created manually (simply name them **\<visible area\>** or **\<safety area\>**), or automatically generated from the document name or page margins (details below). Some scripts in the [**Export**](#export) section can show or hide these frames.
-
-**Libs:** Many scripts use dynamically linked functions from `lib/`, so the folder structure should be maintained after downloading the repository. If you download [releases](https://github.com/pchiorean/Indentz/releases)[^1] (which are statically linked), you can use each script independently.
 
 The scripts are organized into three categories based on their scope: document/spread/page-level, object-level, and miscellaneous, making it easier to navigate through the large number of files.
 
@@ -175,7 +173,7 @@ Replaces a list of text snippets using a 5-columns [TSV data file](#tsv) named `
 
 #### **ResetLayers**
 
-Resets the visible/printable/locked state of the document layers using the same data file used by [**AddLayers**](#addlayers).
+Resets the color and visible/printable/locked state of the document layers using the same data file used by [**AddLayers**](#addlayers).
 
 #### **DumpLayers**
 
@@ -252,7 +250,7 @@ Two workflows are available, with options organized into several categories:
 
 **Global options:**
 
-- **Upgrade [Converted] documents**: Converts documents from older InDesign versions to the current version.
+- **Upgrade \[Converted\] documents**: Converts documents from older InDesign versions to the current version.
 
 💡 **Tip:** Settings are automatically saved each time you run the script. However, holding the **Opt/Alt** key while clicking **Start** will prevent settings from updating during the current session.
 
@@ -629,7 +627,7 @@ Inserts the selected objects into a _clipping frame_ or, if already clipped, res
 
 <sub>⌘ _Suggested shortcut:_ ⌃Num\*</sub>
 
-Releases one or several objects from their _clipping frames_. If nothing is selected, it will release all clipped objects from the current spread.
+Releases one or several objects from their _clipping frames_, trying to restore their original layers. If nothing is selected, it will release all clipped objects from the current spread.
 
 ---
 
@@ -660,7 +658,7 @@ Releases one or several objects from their _clipping frames_. If nothing is sele
 
 These scripts reframe selected objects to fit the target area specified in the script name (page/spread, margins, bleed, or _visible area_) by:
 
-- _Extending_ edges that touch or nearly touch a trigger zone (either the target area or the visible area); by default this zone is 1% of the visible area[^2];
+- _Extending_ edges that touch or nearly touch a trigger zone (either the target area or the visible area); by default this zone is 1% of the visible area[^1];
 
 - _Reducing_ edges that extend beyond the target area.
 
@@ -793,10 +791,12 @@ Blank lines are ignored; everything after a `#` (comments) is ignored.
 
 ## Install
 
-1. Clone or download from **Code ‣ Download ZIP**, or download the [latest release](https://github.com/pchiorean/Indentz/releases).
+1. Clone or download from **Code ‣ Download ZIP**.
 2. In InDesign open **Window ‣ Utilities ‣ Scripts**.
 3. Right-click on folder **User** and select **Reveal in Finder/Explorer**.
 4. Copy **Indentz** to this folder.
+
+⚠️️ **Warning:** Many scripts use dynamically linked functions from `lib/`, so the folder structure should be maintained after downloading the repository. If you instead download a [release](https://github.com/pchiorean/Indentz/releases)[^2] (which is statically linked), you can use each script independently.
 
 ## Acknowledgements
 
@@ -809,8 +809,8 @@ Special thanks to Adrian Frigioiu and others for bug reports and feedback.
 © 2020-2026 Paul Chiorean \<jpeg@basement.ro\>.\
 The code is released under the [MIT License](License.txt).
 
-<sub>Last updated: December 8, 2026</sub>
+<sub>Last updated: December 11, 2026</sub>
 
-[^1]: Releases _will_ be old. The latest version is in the [dev](https://github.com/pchiorean/Indentz/tree/dev) branch, which is what I actually use, so it's relatively tested, but… beware. ;)
+[^1]: The value is configurable by editing the constant `SNAP_PCT` from **fitTo()**.
 
-[^2]: The value is configurable by editing the constant `SNAP_PCT` from **fitTo()**.
+[^2]: Releases _will_ be old. The latest version is in the [dev](https://github.com/pchiorean/Indentz/tree/dev) branch, which is what I actually use, so it's relatively tested, but… beware. ;)
