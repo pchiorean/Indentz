@@ -1,6 +1,6 @@
 /**
- * Clip layer and stacking metadata for Clip and ClipRelease.
- * @version 26.12.11
+ * Clip layer and stacking metadata helpers for Clip and ClipRelease.
+ * @version 26.12.12
  * @author Paul Chiorean <jpeg@basement.ro>
  * @author Claude Sonnet 5
  * @license MIT
@@ -28,6 +28,7 @@ function rememberClipLayers(items) {
 		layerIndexes['l' + i] = savedLayers.length;
 		savedLayers.push({
 			name: layer.name,
+			color: layer.layerColor,
 			visible: layer.visible,
 			printable: layer.printable,
 			stack: []
@@ -62,7 +63,11 @@ function finalizeClipLayers(data, container) {
 	for (i = 0; i < data.layers.length; i++) {
 		item = data.layers[i];
 		layerData.push([
-			encodeURIComponent(item.name), Number(item.visible), Number(item.printable), item.stack.join('.')
+			encodeURIComponent(item.name),
+			encodeURIComponent(serializeClipLayerColor(item.color)),
+			Number(item.visible),
+			Number(item.printable),
+			item.stack.join('.')
 		].join(','));
 	}
 
@@ -81,37 +86,60 @@ function readClipLayerMetadata(value) {
 		entry = layerEntries[i].split(',');
 		result.layers.push({
 			name: decodeURIComponent(entry[0]),
-			visible: entry[1] === '1',
-			printable: entry[2] === '1',
-			stack: entry[3] ? entry[3].split('.') : []
+			color: parseClipLayerColor(decodeURIComponent(entry[1])),
+			visible: entry[2] === '1',
+			printable: entry[3] === '1',
+			stack: entry[4] ? entry[4].split('.') : []
 		});
 	}
 	for (i = 0; i < itemEntries.length; i++)
-		result.items.push({ layer: Number(itemEntries[i]) });
+		result.items.push(Number(itemEntries[i]));
 
 	return result;
 }
 
+function serializeClipLayerColor(color) {
+	var colorName;
+
+	if (color instanceof Array)
+		return 'rgb:' + color.join(',');
+	for (colorName in UIColors) {
+		if (Object.prototype.hasOwnProperty.call(UIColors, colorName) && UIColors[colorName] === color)
+			return 'ui:' + colorName;
+	}
+	return '';
+}
+
+function parseClipLayerColor(value) {
+	var colorName, parts;
+
+	if (value.indexOf('ui:') === 0) {
+		colorName = value.slice(3);
+		if (Object.prototype.hasOwnProperty.call(UIColors, colorName)) return UIColors[colorName];
+	} else if (value.indexOf('rgb:') === 0) {
+		parts = value.slice(4).split(',');
+		if (parts.length === 3)
+			return [ Number(parts[0]), Number(parts[1]), Number(parts[2]) ];
+	}
+	return undefined;
+}
+
 function prepareClipLayers(data) {
 	var i, j, layer, reference;
-	var needed = {};
-
-	for (i = 0; i < data.items.length; i++) needed['l' + data.items[i].layer] = true;
 
 	reference = null;
 	for (i = data.layers.length - 1; i >= 0; i--) {
-		if (!needed['l' + i]) continue;
 		layer = doc.layers.itemByName(data.layers[i].name);
 		if (!layer.isValid) continue;
+		layer.layerColor = data.layers[i].color;
 		if (reference && layer.index > reference.index) layer.move(LocationOptions.BEFORE, reference);
 		reference = layer;
 	}
 
 	for (i = data.layers.length - 1; i >= 0; i--) {
-		if (!needed['l' + i] || doc.layers.itemByName(data.layers[i].name).isValid) continue;
+		if (doc.layers.itemByName(data.layers[i].name).isValid) continue;
 		reference = null;
 		for (j = i + 1; j < data.layers.length; j++) {
-			if (!needed['l' + j]) continue;
 			layer = doc.layers.itemByName(data.layers[j].name);
 			if (layer.isValid) { reference = layer; break; }
 		}
@@ -120,12 +148,12 @@ function prepareClipLayers(data) {
 			layer.move(LocationOptions.BEFORE, reference);
 		} else {
 			for (j = i - 1; j >= 0; j--) {
-				if (!needed['l' + j]) continue;
 				reference = doc.layers.itemByName(data.layers[j].name);
 				if (reference.isValid) break;
 			}
 			if (j >= 0) layer.move(LocationOptions.AFTER, reference);
 		}
+		layer.layerColor = data.layers[i].color;
 		layer.visible = data.layers[i].visible;
 		layer.printable = data.layers[i].printable;
 	}
@@ -136,7 +164,7 @@ function restoreClipStack(data, objects) {
 
 	for (i = 0; i < objects.length && i < data.items.length; i++) {
 		item = objects[i];
-		targetLayer = doc.layers.itemByName(data.layers[data.items[i].layer].name);
+		targetLayer = doc.layers.itemByName(data.layers[data.items[i]].name);
 		if (item.itemLayer.id !== targetLayer.id) item.itemLayer = targetLayer;
 	}
 
@@ -153,34 +181,34 @@ function restoreClipStack(data, objects) {
 	}
 }
 
-function releaseClip(container, isClippingGroupRE) {
-	var i, layer, index, payload, objects, oldActiveLayer, source, data;
+function releaseClip(container, isClippingGroup) {
+	var i, layer, targetLayer, payload, objects, oldActiveLayer, source, data;
 	var value = container.extractLabel('clippedItemLayers');
-	var layers = [];
 
 	if (container.pageItems.length === 0) return;
 	source = container.pageItems[0];
 
 	if (value !== '') {
 		data = readClipLayerMetadata(value);
-		if (data && data.grouped && !isClippingGroupRE.test(source.name)) data = null;
-		if (data) for (i = 0; i < data.layers.length; i++) layers.push(data.layers[i].name);
+		if (data && data.grouped && !isClippingGroup.test(source.name)) data = null;
 	}
 
 	oldActiveLayer = doc.activeLayer;
 	layer = container.itemLayer;
 	try {
 		if (layer.locked) layer.locked = false;
-		for (i = 0; i < layers.length; i++) {
-			index = doc.layers.itemByName(layers[i]);
-			if (index.isValid && index.locked) index.locked = false;
+		if (data) {
+			for (i = 0; i < data.layers.length; i++) {
+				targetLayer = doc.layers.itemByName(data.layers[i].name);
+				if (targetLayer.isValid && targetLayer.locked) targetLayer.locked = false;
+			}
 		}
 		if (data) prepareClipLayers(data);
 
 		payload = source.duplicate();
 		payload.sendToBack(container);
 
-		if (isClippingGroupRE.test(payload.name) && (!data || data.grouped)) {
+		if (isClippingGroup.test(payload.name) && (!data || data.grouped)) {
 			objects = payload.pageItems.everyItem().getElements();
 			payload.ungroup();
 			if (data) restoreClipStack(data, objects);

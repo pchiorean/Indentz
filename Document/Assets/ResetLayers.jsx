@@ -1,16 +1,17 @@
 /*
-	Reset layers state 24.2.10
-	(c) 2020-2024 Paul Chiorean <jpeg@basement.ro>
+	Reset layers state 26.12.12
+	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
-	Resets the visible/printable/locked state of layers using a TSV file named `layers.tsv`:
+	Resets the color and visible/printable/locked state of layers using a TSV file named `layers.tsv`:
 
-	Name       | ... | Visible | Printable | Locked | ...
-	dielines   |     | yes     | yes       | yes    |
-	bg         |     |         |           |        |
-	.reference |     | no      | no        |        |
+	Name       | Color   | Visible | Printable | Locked | ...
+	dielines   | Magenta | yes     | yes       | yes    |
+	bg         | Red     |         |           |        |
+	.reference | Black   | no      | no        |        |
 	...
 
 	<Name>: layer name;
+	<Color>: layer color (defaults to Light Blue);
 	<Visible>: `yes` or `no` (defaults to `yes`);
 	<Printable>: `yes` or `no` (defaults to `yes`);
 	<Locked>: `yes` or `no` (defaults to `no`).
@@ -57,6 +58,15 @@ function main() {
 	var title = 'Resetting layers state';
 	var dataFileName = [ 'layers.tsv', 'layers.txt' ];
 	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
+	var layerColors = (function () {
+		var colors = {};
+		var colorName;
+		for (colorName in UIColors) {
+			if (Object.prototype.hasOwnProperty.call(UIColors, colorName))
+				colors[colorName.toLowerCase().replace(/_/g, ' ')] = UIColors[colorName];
+		}
+		return colors;
+	}());
 	var file, messages, i, rec, targetLayer;
 	var parsed = { header: [], data: [], errors: [] };
 	var data = { records: [], status: { info: [], warn: [], error: [] } };
@@ -91,15 +101,18 @@ function main() {
 	// Processing
 	for (i = data.records.length - 1; i >= 0; i--) {
 		rec = data.records[i];
-		targetLayer = targetLayer = doc.layers.item(rec.name);
+		targetLayer = doc.layers.item(rec.name);
 		if (targetLayer.isValid) {
 			targetLayer.properties = {
+				layerColor: rec.color,
 				visible:    rec.isVisible,
 				printable:  rec.isPrintable,
 				locked:     rec.isLocked
 			};
 			counter++;
 			stat(data.status, rec.source, 'Changed \'' + targetLayer.name + '\' to '
+				+ String(rec.color).replace('UIColors.', '').replace(/_/g, ' ')
+					.toLowerCase() + ' | '
 				+ (rec.isVisible ?   '' : 'not ') + 'visible | '
 				+ (rec.isPrintable ? '' : 'not ') + 'printable | '
 				+ (rec.isLocked ?    '' : 'not ') + 'locked'
@@ -122,6 +135,7 @@ function main() {
 
 		tmpData.source = parsed.data[i].source.join(':');
 		tmpData.name = record[0];
+		tmpData.color = (record[1] && layerColors[record[1].toLowerCase()]) || UIColors.LIGHT_BLUE;
 		tmpData.isVisible = record[2] ? (record[2].toLowerCase() === 'yes') : true;
 		tmpData.isPrintable = record[3] ? (record[3].toLowerCase() === 'yes') : true;
 		tmpData.isLocked = record[4] ? (record[4].toLowerCase() === 'yes') : false;
