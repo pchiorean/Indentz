@@ -1,5 +1,5 @@
 /*
-	Quick export 26.12.10
+	Quick export 26.12.12
 	(c) 2021-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Exports open .indd documents or a folder with several configurable PDF presets.
@@ -183,7 +183,36 @@ function QuickExport() {
 		var name, maxCounter, exp, prefix, suffix, layer, baseFolder, destFolder, subFolder;
 		var names = [];
 		var docs = [];
-		var layersState = [];
+		var layersState = (function () {
+			var state = [];
+			return {
+				save: function () {
+					var i, l;
+					for (i = 0; i < doc.layers.length; i++) {
+						l = doc.layers[i];
+						state.push({
+							layer:     l.name,
+							locked:    l.locked,
+							printable: l.printable,
+							visible:   l.visible
+						});
+						if (l.locked) l.locked = false;
+					}
+				},
+				restore: function () {
+					var i, l;
+					for (i = 0; i < state.length; i++) {
+						l = doc.layers.itemByName(state[i].layer);
+						if (l.isValid) {
+							l.locked    = state[i].locked;
+							l.printable = state[i].printable;
+							l.visible   = state[i].visible;
+						}
+					}
+					state = [];
+				}
+			};
+		}());
 		var pbWidth = 50;
 
 		app.scriptPreferences.userInteractionLevel = UserInteractionLevels.NEVER_INTERACT;
@@ -262,7 +291,7 @@ function QuickExport() {
 				exp = ui['workflow' + step]; // `exp` = the current workflow
 				if (!exp.isOn.value) continue;
 
-				saveLayersState();
+				layersState.save();
 
 				// Update links; skip if missing
 				if (exp.updateLinks.value && !updateLinks()) {
@@ -334,7 +363,7 @@ function QuickExport() {
 
 				doExport(exp.asSpreads.value, exp.split.value, exp.preset.selection.text);
 
-				restoreLayersState();
+				layersState.restore();
 
 				// Restore measurement units
 				doc.viewPreferences.horizontalMeasurementUnits = old.horizontalMeasurementUnits;
@@ -445,33 +474,6 @@ function QuickExport() {
 					jsxbin: ScriptLanguage.JAVASCRIPT
 				}[ext];
 			}
-		}
-
-		function saveLayersState() {
-			var i, l;
-			for (i = 0; i < doc.layers.length; i++) {
-				l = doc.layers[i];
-				layersState.push({
-					layer:     l.name,
-					locked:    l.locked,
-					printable: l.printable,
-					visible:   l.visible
-				});
-				if (l.locked) l.locked = false;
-			}
-		}
-
-		function restoreLayersState() {
-			var i, l;
-			for (i = 0; i < layersState.length; i++) {
-				l = doc.layers.itemByName(layersState[i].layer);
-				if (l.isValid) {
-					l.locked    = layersState[i].locked;
-					l.printable = layersState[i].printable;
-					l.visible   = layersState[i].visible;
-				}
-			}
-			layersState = [];
 		}
 
 		function doExport(/*bool*/asSpreads, /*bool*/split, /*string*/preset) {

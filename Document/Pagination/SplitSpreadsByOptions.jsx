@@ -1,5 +1,5 @@
 /*
-	Split/join spreads by options 26.5.8
+	Split/join spreads by options 26.12.12
 	(c) 2026 Paul Chiorean <jpeg@basement.ro>
 
 	Splits or joins document spreads by option-specific layers.
@@ -33,20 +33,49 @@ if (!(doc = app.activeDocument)) exit();
 
 // @includepath '.;./lib;../lib;../../lib';
 // @include 'getPageItems.jsxinc';
-// @include 'saveLayersState.jsxinc';
 
-app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Split/join spreads by options');
+// app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Split/join spreads by options');
+main();
 
 function main() {
-	var item, layer, option, i, k, l;
-	var items = [];
+	var item, items, layer, option, i, k, l;
 	var optionRE = /^.*:\s*(.+)\s*$/; // Match layers containing ':<option>'
 	var optionLayers = {};
 	var optionNames = [];
 	var optionVisibility = {};
+	var layersState = (function () {
+		var state = [];
+		return {
+			save: function () {
+				var i, l;
+				for (i = 0; i < doc.layers.length; i++) {
+					l = doc.layers[i];
+					state.push({
+						layer:     l.name,
+						locked:    l.locked,
+						printable: l.printable,
+						visible:   l.visible
+					});
+					if (l.locked) l.locked = false;
+				}
+			},
+			restore: function () {
+				var i, l;
+				for (i = 0; i < state.length; i++) {
+					l = doc.layers.itemByName(state[i].layer);
+					if (l.isValid) {
+						l.locked    = state[i].locked;
+						l.printable = state[i].printable;
+						l.visible   = state[i].visible;
+					}
+				}
+				state = [];
+			}
+		};
+	}());
 
 	app.scriptPreferences.enableRedraw = false;
-	saveLayersState();
+	layersState.save();
 	doc.layers.everyItem().locked = false;
 
 	// Build a list of options
@@ -126,5 +155,5 @@ function main() {
 		);
 	}
 
-	restoreLayersState();
+	layersState.restore();
 }
