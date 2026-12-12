@@ -727,9 +727,17 @@ report(message, 'Sample alert', true);
 
 ---
 
-## saveLayersState() / restoreLayersState()
+## layersState
 
-Saves/restores some properties ('locked', 'printable', 'visible') of all layers in the active document, using a `layersState` array.
+Saves/restores some properties ('locked', 'printable', 'visible') of all layers in the active document.
+
+**Example:**
+
+```js
+layersState.save();
+    // Do something
+layersState.restore();
+```
 
 ---
 
