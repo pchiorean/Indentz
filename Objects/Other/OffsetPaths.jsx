@@ -1,5 +1,5 @@
 /*
-	Offset paths 23.11.14
+	Offset paths 26.12.12
 
 	Use InDesign's text wrap feature to create offset/inset paths.
 
@@ -16,19 +16,16 @@
 	https://creativepro.com/indesign-cad-tool/
 	https://www.siliconpublishing.com/blog/free-indesign-scripts/
 
-	This version: 2023/10/31 Paul Chiorean <jpeg@basement.ro>
+	This version: 2026/12/12 Paul Chiorean <jpeg@basement.ro>
 */
-
-/* eslint-disable no-with */
 
 if (!(doc = app.activeDocument) || doc.selection.length === 0) exit();
 
 app.doScript(main, ScriptLanguage.JAVASCRIPT, doc.selection, UndoModes.ENTIRE_SCRIPT, 'Offset paths');
 
 function main(selection) {
-	var i, j, ui, offsetField, offset, groupItems;
+	var i, j, ui, offset, groupItems, groupPaths;
 	var paths = [];
-	var groupPaths = [];
 	var old = {
 		MU:  app.scriptPreferences.measurementUnit,
 		UIL: app.scriptPreferences.userInteractionLevel
@@ -37,30 +34,28 @@ function main(selection) {
 	app.scriptPreferences.userInteractionLevel = UserInteractionLevels.INTERACT_WITH_ALL;
 	app.scriptPreferences.enableRedraw = false;
 
-	ui = app.dialogs.add({ name: 'Offset Paths' });
-	with (ui.dialogColumns.add()) {
-		with (dialogRows.add()) {
-			staticTexts.add({ staticLabel: 'Offset:' });
-			offsetField = measurementEditboxes.add({
-				minWidth:   85,
-				editUnits:  MeasurementUnits.MILLIMETERS,
-				editValue:  UnitValue('3 mm').as('pt'),
-				smallNudge: 1,
-				largeNudge: 1
-			});
-		}
-		with (dialogRows.add()) { '' }
-		with (dialogRows.add()) {
-			joinCB = checkboxControls.add({
-				staticLabel: 'Join contours',
-				checkedState: true
-			});
-		}
-		with (ui.dialogColumns.add()) { '' }
-	}
+	ui = {};
+	ui.dialog = app.dialogs.add({ name: 'Offset Paths' });
+	ui.column = ui.dialog.dialogColumns.add();
+	ui.row = ui.column.dialogRows.add();
+	ui.offsetLabel = ui.row.staticTexts.add({ staticLabel: 'Offset:' });
+	ui.offsetField = ui.row.measurementEditboxes.add({
+		minWidth:   85,
+		editUnits:  MeasurementUnits.MILLIMETERS,
+		editValue:  UnitValue('3 mm').as('pt'),
+		smallNudge: 1,
+		largeNudge: 1
+	});
+	ui.column.dialogRows.add();
+	ui.row = ui.column.dialogRows.add();
+	ui.joinCB = ui.row.checkboxControls.add({
+		staticLabel: 'Join contours',
+		checkedState: true
+	});
+	ui.dialog.dialogColumns.add();
 
-	if (ui.show()) {
-		offset = offsetField.editValue;
+	if (ui.dialog.show()) {
+		offset = ui.offsetField.editValue;
 		for (i = 0; i < selection.length; i++) {
 			// We process each member of a group so we don't get a boring rectangle
 			if (selection[i].constructor.name === 'Group') {
@@ -73,11 +68,11 @@ function main(selection) {
 				paths.push(offsetPath(selection[i]));
 			}
 		}
-		if (joinCB.checkedState && paths.length > 1) paths = (paths.shift()).addPath(paths);
+		if (ui.joinCB.checkedState && paths.length > 1) paths = (paths.shift()).addPath(paths);
 		app.select(paths);
 	}
 
-	ui.destroy();
+	ui.dialog.destroy();
 	app.scriptPreferences.measurementUnit = old.MU;
 	app.scriptPreferences.userInteractionLevel = old.UIL;
 
