@@ -2,3 +2,4 @@
 *.prefs
 .*
 !.img
+/release/
