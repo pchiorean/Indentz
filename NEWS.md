@@ -2,7 +2,7 @@
 
 (This is work in progress.)
 
-Simplified the folder scheme to only three categories (**Document**, **Objects** and **Other**), making it easier to navigate. Some scripts were renamed as follows:
+Simplified the folder scheme to only three categories (**Document**, **Objects**, and **Other**), making it easier to navigate. Some scripts were renamed as follows:
 
 |Old name|New name|
 |:-|:-|
@@ -10,79 +10,83 @@ Simplified the folder scheme to only three categories (**Document**, **Objects**
 |**LabelPageRatios**|**LabelPageRatio**|
 |**SplitSpreadsByLayers**|**SplitSpreadsByOptions**|
 
+Now, the updates:
+
 ### Document
 
 #### Assets
 
-- **AddLayers, AddSwatches:**
+- **AddLayers, AddSwatches**
   - Speed optimizations.
 
-- **DocCleanup:**
-  - Now will also remove empty color groups.
-  - When trimming the trailing whitespace, it will use GREP matching; that fixes some unneeded restyling.
+- **DocCleanup**
+  - Now it will also remove empty color groups.
+  - When trimming the trailing whitespace, it will use GREP matching; that fixes some unfortunate restyling.
 
-- **SwatchesCleanup:**
-  - Unnamed colors were added by calling the menu **Add Unnamed Colors** by name, which varies depending on the application language; fixed.
+- **ResetLayers**
+  - Now it will also restore the original layer color.
+
+- **SwatchesCleanup**
+  - Unnamed colors were added by calling the **Add Unnamed Colors** menu item by name, which varies depending on the application language; fixed.
 
 #### Export
 
-- **QuickExport:**
+- **QuickExport**
   - Changed default export profiles to **_LowRes** and **_HighRes**.
   - The settings folder is no longer hidden; also, when the user folder can't be detected (OneDrive, anyone?), settings are saved alongside the script.
   - Added an optional filename prefix.
   - The subfolder and date fields are now user-editable (tip: you can use relative paths for the subfolder).
-  - The index of exported files now increments for formats other than PDF (but ignores source documents).
+  - The index of exported files now increments for formats other than PDF.
   - When manually entering an out-of-bounds value for custom DPI or custom bleed, the script displays an error message instead of resetting the value.
   - Manually entered suffixes weren't processed to remove text after '+'; fixed.
-  - Fixed a bug related to page numbering (will always use Absolute Numbering).
+  - Fixed a bug related to page numbering (will always use **Absolute Numbering**).
 
-- `new` **QuickPackage:**
+- **QuickPackage** `new`
   - Added a script that packages all open documents or a selected folder; hold **Opt/Alt** for flat packaging (will use common asset folders).
 
 #### Housekeeping
 
-- **DocCleanup:**
-  - Sets document units if they are specified in the filename ('pt', 'px', 'mm', 'cm' and 'in').
+- **DocCleanup**
+  - Sets document units if they are specified in the filename ('pt', 'px', 'mm', 'cm', and 'in').
   - Empty frames on the dielines layers were converted to graphic frames; fixed.
 
-- `new` **OverrideMasterItems:**
+- **OverrideMasterItems** `new`
   - A new script that overrides master items on every page and removes all masters.
 
-- **SetDefaultPrefs:**
+- **SetDefaultPrefs**
   - Sets **Appearance of Black** to overprint '\[Black\]' swatch at 100%.
   - Disabled the annoying alt text adornment icons.
-  - Disabled opening of PDFs after export, and some more settings.
-  - Added a report when using **Ctrl** key.
+  - Disabled opening of PDFs after export, and several other settings.
+  - Added a report when using the **Ctrl** key.
 
 #### Layout
 
-- `new` **GuidesCollect:**
+- **GuidesCollect** `new`
   - A new script that moves all document guides to the **.guides** layer.
 
-- **MarkSafety/VisibleArea**, **PageSizeFromFilename:**
-  - By user request the visible and safety area markings will not overprint anymore.
+- **MarkSafety/VisibleArea, PageSizeFromFilename**
+  - The visible and safety area markings will no longer overprint.
 
 #### Pagination
 
-- **JoinDocs:**
-  - Master items will be overriden on every page and all masters will be removed.
+- **JoinDocs**
+  - Master items will also be overridden on every page, and all masters will be removed.
 
-- `new` **ShowOrHideOptions:**
-  - A new script that shows or hides option-specific layers (see **SplitSpreadsByOptions**).
+- **ShowOrHideOptions** `new`
+  - A new script that shows or hides option-specific layers (see **SplitSpreadsByOptions** below).
 
-- `new` **SortSpreadsByRatio:**
+- **SortSpreadsByRatio** `new`
   - A new script that sorts the spreads of the active document by ratio.
 
-- **SplitDocBySpreads:**
-  - Removed the user prompt for a list of suffixes; now it splits the spreads without interaction, using a sequencial naming.
+- **SplitDocBySpreads**
+  - Removed the prompt asking the user for a list of suffixes; now it splits the spreads without interaction, using sequential numbers.
 
-- **SplitSpreadsByOptions:**
-  - `brk` You can now have any number of option-specific layers (e.g., layers for different languages). These options are autodetected from layer names; just use a colon (':') to add them with this format: `<layer name>:<option>` – for example, **locale: de-CH**, **locale: fr-CH**, **locale: it-CH** for Swiss German, French, and Italian options.
+- **SplitSpreadsByOptions**
+  - `brk` You can now have any number of option-specific layers (e.g., layers for different languages). These options are autodetected from layer names; just use a colon (':') to add them in this format: `<layer name>:<option>` – for example, **locale: de-CH**, **locale: fr-CH**, **locale: it-CH** for Swiss German, French, and Italian options.
 
 #### Zoom
 
-- **TileAll:**
-
+- **TileAll**
   - `new` Hold **Opt/Alt** to set all layout windows to the smallest fit-to-spread zoom.
   - Fixed a bug when applying fit-to-spread zoom to all spreads.
 
@@ -90,23 +94,23 @@ Simplified the folder scheme to only three categories (**Document**, **Objects**
 
 #### Clip
 
-- **Clip/ClipRelease:**
-  - `new` Added an optional 'grid mode' when using **Opt/Alt** (useful when you want to temporarily clip something)
-  - Clipped objects will now be released on the original layers, creating them if necessary.
-  - Fixed a bug when restoring objects to existing locked layers.
+- **Clip/ClipRelease**
+  - `new` Added an optional 'grid mode' when using **Opt/Alt** (useful when you just want to temporarily clip something).
+  - Clipped objects will now be released onto their original layers (created if necessary).
 
 #### Fit
 
-- **TextAutosize:**
+- **TextAutosize**
   - Text frames with color fill applied are now skipped.
 
 ### Other
 
 - The progress bar will be more reliably placed in the center of the screen. It will also run faster by repainting less often.
 - The report dialog is now resizable and will also prefer the center of the screen.
+- Added a much-needed release build script: you can now easily create statically built releases by running `node tools/build-release.mjs` from the root folder.
 - Many bug fixes and tweaks, too many to be mentioned here.
 
-For other changes not mentioned here see the full [changelog](https://github.com/pchiorean/Indentz/blob/XXXXXXX/CHANGELOG.md).
+For other changes not mentioned here, see the full [changelog](https://github.com/pchiorean/Indentz/blob/XXXXXXX/CHANGELOG.md).
 
 ## What's new in [24.8.15](https://github.com/pchiorean/Indentz/releases/tag/24.8.15)
 
