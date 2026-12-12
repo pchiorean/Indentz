@@ -1,4 +1,5 @@
 Name               	Color Model 	Color Space 	Values       	Variants
+
 # Rich blacks
 Rich Black         	process     	cmyk        	60 40 40 100
 Rich Black (text)  	process     	cmyk        	40 5 5 100
