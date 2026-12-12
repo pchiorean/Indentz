@@ -1,5 +1,5 @@
 /*
-	Set default preferences 26.12.10
+	Set default preferences 26.12.12
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Sets opinionated default preferences. Preferences added after CS6 are
@@ -36,11 +36,11 @@ app.doScript(function () {
 			preventSelectingLockedItems: true
 		},
 		guidePreferences: { guidesSnapto: true },
+		interactivePDFExportPreferences: { viewPDF: false },
+		pdfExportPreferences: { viewPDF: false },
 		preflightOptions: { preflightOff: true },
 		smartGuidePreferences: { enabled: true },
 		textWrapPreferences: { textWrapMode: TextWrapModes.NONE },
-		interactivePDFExportPreferences: { viewPDF: false },
-		pdfExportPreferences: { viewPDF: false },
 		transformPreferences: {
 			adjustStrokeWeightWhenScaling: true,
 			whenScaling: WhenScalingOptions.APPLY_TO_CONTENT
@@ -66,9 +66,9 @@ if (app.documents.length > 0) {
 		docPreferences = {
 			documentPreferences: {
 				allowPageShuffle: false,
-				preserveLayoutWhenShuffling: true,
 				intent: DocumentIntentOptions.PRINT_INTENT,
-				overprintBlack: true
+				overprintBlack: true,
+				preserveLayoutWhenShuffling: true
 			},
 			gridPreferences: {
 				baselineColor: [ 230, 230, 230 ]
@@ -195,3 +195,13 @@ function showReport() {
 		}
 	}
 }
+
+	/*
+	app.smartGuidePreferences.guideColor:  UIColors.GRID_GREEN
+	documentPreferences.columnGuideColor:  UIColors.VIOLET
+	documentPreferences.marginGuideColor:  UIColors.MAGENTA
+	gridPreferences.baselineColor:         [ 215, 215, 215 ]
+	gridPreferences.gridColor:             UIColors.LIGHT_GRAY
+	pasteboardPreferences.bleedGuideColor: UIColors.FIESTA
+	pasteboardPreferences.slugGuideColor:  UIColors.GRID_BLUE
+	*/
