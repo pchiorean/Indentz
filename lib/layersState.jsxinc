@@ -1,0 +1,30 @@
+var layersState = (function () {
+	var state = [];
+	return {
+		save: function () {
+			var i, l;
+			for (i = 0; i < doc.layers.length; i++) {
+				l = doc.layers[i];
+				state.push({
+					layer:     l.name,
+					locked:    l.locked,
+					printable: l.printable,
+					visible:   l.visible
+				});
+				if (l.locked) l.locked = false;
+			}
+		},
+		restore: function () {
+			var i, l;
+			for (i = 0; i < state.length; i++) {
+				l = doc.layers.itemByName(state[i].layer);
+				if (l.isValid) {
+					l.locked    = state[i].locked;
+					l.printable = state[i].printable;
+					l.visible   = state[i].visible;
+				}
+			}
+			state = [];
+		}
+	};
+}());
