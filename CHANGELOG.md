@@ -131,9 +131,6 @@
 - [`03/10`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-03-10&until=2026-03-10)
 	[`org`](https://github.com/pchiorean/Indentz/commit/550beda1870e0b846c53a1cc26144ed3f2688de7)
 	**LabelPageRatios:** Renamed to **LabelPageRatio**
-
-<!-- Items above this line are ingested in NEWS -->
-
 - [`05/08`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-05-08&until=2026-05-08)
 	[`fix`](https://github.com/pchiorean/Indentz/commit/4f6257ba5f1c919c0072e751994ad36cbba1934e)
 	**SplitSpreadsByOptions:** Locked layers were silently ignored; fixed
@@ -191,7 +188,6 @@
 - [`12/01`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-01&until=2026-12-01)
 	[`upd`](https://github.com/pchiorean/Indentz/commit/c807f26fdc02397e94a1dd53d350109a47bfbd4b)
 	**SetDefaultPrefs:** Disabled alt text adornment icons (`showAltTextIcon`); added a report when using **Ctrl** key
-
 - [`12/09`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-09&until=2026-12-09)
 	[`new`](https://github.com/pchiorean/Indentz/commit/8a0cd9329aaed045d5e92755994b4178e8f1341c)
 	**TileAll:** Hold **Opt/Alt** to set all layout windows to the smallest fit-to-spread zoom
@@ -206,6 +202,44 @@
 - [`12/09`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-09&until=2026-12-09)
 	[`upd`](https://github.com/pchiorean/Indentz/commit/3b6852fe39d16e9e38c0d88fe713715d341d574a)
 	**lib/progressBar:** When no documents are open, it will use the last known position
+- [`12/10`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-10&until=2026-12-10)
+	[`org`](https://github.com/pchiorean/Indentz/commit/4c4e3e5ca8feaed9007acf2e62d57402778abb0b)
+	**BatchPackage:** Renamed to **QuickPackage**
+- [`12/10`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-10&until=2026-12-10)
+	[`ref`](https://github.com/pchiorean/Indentz/commit/b466f8b154c5afe379638da0e472bfa86eee3f6f)
+	**TileAll:** Use `everyItem()` to apply zoom percentages
+- [`12/10`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-10&until=2026-12-10)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/ba3a55d664c49f3fd36425a1188a87b19522d866)
+	**SetDefaultPrefs:** Disabled opening of PDFs after export; fixed a bug
+- [`12/10`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-10&until=2026-12-10)
+	[`ref`](https://github.com/pchiorean/Indentz/commit/cd885058611ce4f6e09409b0b2f80a2262fcb075)
+	**lib/progressBar:** Renamed 'boundsLabel' so it can be shared between scripts
+- [`12/10`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-10&until=2026-12-10)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/62b496d84af0cb25e02fc5ae48ebd7abaf7cf477)
+	**lib/report:** Added the last-known-position cache
+- [`12/10`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-10&until=2026-12-10)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/4608bf7127ce936f4d1c79b4b798299450ef7126)
+	**QuickExport:** Disable 'viewPDF' when loading export prefs
+- [`12/11`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-11&until=2026-12-11)
+	[`ref`](https://github.com/pchiorean/Indentz/commit/101207853ff67e0b0fa8b42388fa24718c0454e6)
+	**QuickPackage:** Cosmetic variable rename
+- [`12/11`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-11&until=2026-12-11)
+	[`new`](https://github.com/pchiorean/Indentz/commit/3c100930f2aa4db89bcdfd6028f62cf9dfe83fc5)
+	**Clip, ClipRelease, lib/clipLayers:** Restore items to their original layers
+- [`12/12`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-12&until=2026-12-12)
+	[`upd`](https://github.com/pchiorean/Indentz/commit/4ab6b351d9b3365bbdd687f14671724efae3aaf3)
+	**lib/clipLayers, ResetLayers:** Also restore layer color
+- [`12/12`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-12-12&until=2026-12-12)
+	[`new`](https://github.com/pchiorean/Indentz/commit/04de250f9ad51b817e56e824bc459ae0feef2e84)
+	**tools/build-release:** Added a much needed release build script
+
+<!-- Items above this line are ingested in NEWS -->
+
+<!--
+- [`00/00`](https://github.com/pchiorean/Indentz/commits/dev/?since=2026-00-00&until=2026-00-00)
+	[`xxx`]()
+	**XXX:** Xxxxxxxxx
+-->
 
 ## [Releases](https://github.com/pchiorean/Indentz/releases)
 
@@ -368,7 +402,7 @@
 - `11/05` [`fix`](https://github.com/pchiorean/Indentz/commit/23066775d5e5f7077d5c5ee742e826fe1df46b61)
   **cleanup/ReplaceLinks:** Filenames with commas are now actually recognized, but must be properly quoted
 - `11/06` [`fix`](https://github.com/pchiorean/Indentz/commit/49111cc6e23519acb4fcca86c33629e086e3f6a0)
-  **misc/QR, QRBatch:** Fixed document path detection for '[Converted]' docs
+  **misc/QR, QRBatch:** Fixed document path detection for '\[Converted\]' docs
 - `11/25` [`fix`](https://github.com/pchiorean/Indentz/commit/971dc3bc2eed9b7b3bb9e3d2d4f78f30eff484db)
   **lib/getPageItem:** Fixed a typo in a variable name
 - `12/12` [`fix`](https://github.com/pchiorean/Indentz/commit/be7e0ffb485b160b609ad5ee9719cd72e0030c50)
@@ -497,7 +531,7 @@
 - `03/11` [`fix`](https://github.com/pchiorean/Indentz/commit/84214f8a1cdc09d3f493188bdc1f8773404a2e3b)
   **fit/TextAutosize:** Fixed a bug that in certain circumstances reverted a frame's auto-sizing to height-only
 - `04/02` [`fix`](https://github.com/pchiorean/Indentz/commit/04edf0d97127b5472c4217d52354ff8cb16fd236)
-  **lib/ParseDataFile and related:** '[Converted]' documents actually have a path (d'oh!), so don't skip looking for the local data file
+  **lib/ParseDataFile and related:** '\[Converted\]' documents actually have a path (d'oh!), so don't skip looking for the local data file
 - `04/03` [`fix`](https://github.com/pchiorean/Indentz/commit/2e8d29bdc4fecffdfd75a530a3666169be7b236c)
   **cleanup/ReplaceLinks:** Forgot to update `getDataFile()` (this script has the libs included)
 - `04/03` [`fix`](https://github.com/pchiorean/Indentz/commit/55383fbc2c2805849c41355e2a27276b1bcdeb00)
@@ -966,7 +1000,7 @@
 ##### New features
 
 - [`brk`](https://github.com/pchiorean/Indentz/commit/3e49e0e84168940d265b77f541bb967f441c7d8e)
-  **QR, QRBatch:** Added suffix support (see [`SpreadsToFiles`](README.md#file))
+  **QR, QRBatch:** Added suffix support (see [`SpreadsToFiles`](README.md#SplitDocBySpreads))
 - [`upd`](https://github.com/pchiorean/Indentz/commit/bcdc2ad7b12709b748396a9f0104b36c710953d1)
   **lib/ProgressBar:** Added a second (optional) progress bar
 - [`upd`](https://github.com/pchiorean/Indentz/commit/0fc73f2d1574cd5cc5747276a3fd544e6028e103)
@@ -1107,7 +1141,7 @@
 - [`ref`](https://github.com/pchiorean/Indentz/commit/f54c8a108c1fa9e00d979dd12d8995b6e6f320fd)
   Linked helper functions by `#include` preprocessor directive
 - [`doc`](https://github.com/pchiorean/Indentz/commit/b5d8404218f7f643052f5cab7e4da4b4f7d3ff67)
-  Added a [`README.md`](../lib/README.md) for helper functions in `/lib`
+  Added a [`README.md`](lib/README.md) for helper functions in `/lib`
 - [`ref`](https://github.com/pchiorean/Indentz/commit/ba06d623062e3035f4d3a57d79533018cbd3614f)
   Updated helper functions
 - [`doc`](https://github.com/pchiorean/Indentz/commit/3cea9b3575c7c3668339387a4c3606509f4550dc)
