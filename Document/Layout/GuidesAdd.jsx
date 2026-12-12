@@ -1,6 +1,6 @@
 /*
-	Add page guides 24.5.30
-	(c) 2021-2024 Paul Chiorean <jpeg@basement.ro>
+	Add page guides 26.12.12
+	(c) 2021-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Adds guides on pages' edges and inner centers or selected objects' edges.
 
@@ -16,10 +16,9 @@ if (!(doc = app.activeDocument)) exit();
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Add page guides');
 
 function main() {
-	var guidesLayer, page, guide, margins, s, i, n;
+	var guidesLayer, page, guide, margins, targetBounds, s, i, n;
 	var guides = doc.guides.everyItem().getElements();
 	var items = doc.selection;
-	var targetBounds = [];
 	var flgExit = false;
 	var guidesLayerName = '.guides';
 	var ADV = ScriptUI.environment.keyboardState.altKey;

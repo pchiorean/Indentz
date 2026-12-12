@@ -1,5 +1,5 @@
 /*
-	Split document by spreads 26.6.8
+	Split document by spreads 26.12.12
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Saves the spreads of the active document in separate files.
@@ -33,8 +33,7 @@ if (!(doc = app.activeDocument)) exit();
 if (!doc.saved) { alert('Document is not saved.'); exit(); }
 if (doc.spreads.length === 1) { alert('Document has only one spread.'); exit(); }
 
-var customPosition, progressBar, spread, target, targetFile, i, j;
-var r = [];
+var customPosition, progressBar, spread, target, targetFile, r, i, j;
 var oldUIL = app.scriptPreferences.userInteractionLevel;
 var currentPath = doc.filePath;
 var baseName = (/\./g.test(doc.name) && doc.name.slice(0, doc.name.lastIndexOf('.'))) || doc.name;

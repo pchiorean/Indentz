@@ -1,6 +1,6 @@
 /*
-	Mark visible area 24.12.3
-	(c) 2020-2024 Paul Chiorean <jpeg@basement.ro>
+	Mark visible area 26.12.12
+	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Creates on each page a 'visible area' frame the size of the page margins.
 
@@ -16,9 +16,7 @@ if (!(doc = app.activeDocument)) exit();
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Visible area');
 
 function main() {
-	var page, mgs,
-		visLayer, dieLayer,
-		oldFrame, frame, frames;
+	var page, mgs, visLayer, dieLayer, oldFrame, frame, frames, isLargePage;
 	var visLayerName = getLayer([ '.visible area', 'rahmen', 'sicht*', '*vi?ib*', 'vis?*' ]);
 	var dieLayerName = getLayer([ '+dielines', 'dielines', 'cut', 'cut*line*', 'decoupe', 'die', 'die*cut', 'stanz*' ]);
 	var visFrame = {
@@ -31,7 +29,6 @@ function main() {
 		strokeType: '$ID/Canned Dashed 3x2'
 	};
 	var visAreaRE = /^<?(visible|safe) area>?$/i;
-	var isLargePage = false;
 
 	for (var i = 0, n = doc.pages.length; i < n; i++) {
 		page = doc.pages[i];

@@ -1,6 +1,6 @@
 /*
-	FitTo 25.2.1
-	(c) 2020-2025 Paul Chiorean <jpeg@basement.ro>
+	FitTo 26.12.12
+	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Reframes the given items to the page/spread's size/margins/visible area/bleed: the edges of items or
 	clipping frames that cross the target will be confined; ones that touch it or are very close (1% snap zone)
@@ -54,14 +54,13 @@
 // @include 'getBounds.jsxinc';
 
 function fitTo(/*pageItem[]*/items, /*string*/scope, /*string*/target, /*boolean*/enforced) {
-	var doc, item, page, pages;
+	var doc, item, page, pages, isFitted;
 	var old = {};
 	var newSelection = [];
 	var SNAP_PCT = 1; // Snap distance in percentage of the visible area
 	var HW_PCT = 10;  // HW size in percentage of the visible area
 	var DEBUG = false;
 	var isClippingFrameRE = /^<(auto )?clip(ping)? frame>$/i;
-	var isFitted = false;
 
 	if (items.constructor.name !== 'Array') items = Array(items);
 	scope = scope || 'page';

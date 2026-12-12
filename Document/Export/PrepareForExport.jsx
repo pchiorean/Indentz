@@ -1,6 +1,6 @@
 /*
-	Prepare for export 23.12.12
-	(c) 2020-2023 Paul Chiorean <jpeg@basement.ro>
+	Prepare for export 26.12.12
+	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Hides some layers and moves objects with special colors to separate spreads.
 
@@ -117,7 +117,6 @@ function prepareForExport() {
 			}
 
 			// Step 2: Delete items not on 'layer' from next spread
-			item = null;
 			items = nextSpread.pageItems.everyItem().getElements();
 			while ((item = items.shift())) {
 				if (item.itemLayer !== layer) {

@@ -1,6 +1,6 @@
 /*
-	Collect guides 25.1.6
-	(c) 2021-2025 Paul Chiorean <jpeg@basement.ro>
+	Collect guides 26.12.12
+	(c) 2021-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Moves all guides to the '.guides' layer.
 
@@ -49,6 +49,4 @@ function main() {
 		layer = doc.layers.item(lockedLayers[i]);
 		if (layer.isValid) layer.locked = true;
 	}
-
-	lockedLayers = [];
 }

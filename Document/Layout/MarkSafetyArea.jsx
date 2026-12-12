@@ -1,6 +1,6 @@
 /*
-	Mark safety area 24.12.3
-	(c) 2020-2024 Paul Chiorean <jpeg@basement.ro>
+	Mark safety area 26.12.12
+	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Creates on each page a 'safety area' frame the size of the page margins.
 
@@ -16,9 +16,7 @@ if (!(doc = app.activeDocument)) exit();
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Safety area');
 
 function main() {
-	var page, mgs,
-		saLayer, dieLayer,
-		oldFrame, frame, frames;
+	var page, mgs, saLayer, dieLayer, oldFrame, frame, frames, isLargePage;
 	var saLayerName = getLayer([ '.safety area', 'limit*area', 'safe*area', 'safe*margins' ]);
 	var dieLayerName = getLayer([ '+dielines', 'dielines', 'cut', 'cut*line*', 'decoupe', 'die', 'die*cut', 'stanz*' ]);
 	var saFrame = {
@@ -31,7 +29,6 @@ function main() {
 		strokeType: '$ID/Canned Dashed 4x4'
 	};
 	var saAreaRE = /^<?safe(ty)? area>?$/i;
-	var isLargePage = false;
 
 	for (var i = 0, n = doc.pages.length; i < n; i++) {
 		page = doc.pages[i];

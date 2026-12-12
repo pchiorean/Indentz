@@ -3,7 +3,7 @@
  * Blank lines and those starting with `#` are ignored. A line ending in `\` continues on the next line.
  * Use `@defaults` to include the global default, or `@include path/to/another.tsv` for other file.
  * The path can be absolute, or relative to the data file; a default path can be set with `@includepath path/to`.
- * @version 23.10.6
+ * @version 26.12.12
  * @author Paul Chiorean <jpeg@basement.ro>
  * @license MIT
  * @param {File} dataFile - A tab-separated-values file (object).
@@ -42,7 +42,7 @@ function parseDataFile(dataFile, defaultName) {
 	return parsed;
 
 	function parseInclude() {
-		var tmpParsed = {};
+		var tmpParsed;
 		var include = record.replace(/ +$/g, '').replace(/ ['"]|['"]$/g, '');
 		include = include.match(/^@(include(?:path)?|defaults|default)(?: +)?(.+)?$/i);
 		if (!include) {
@@ -56,8 +56,12 @@ function parseDataFile(dataFile, defaultName) {
 					if (!/^~?\/{1,2}/.test(include[2]))
 						include[2] = Folder(dataFile.path).absoluteURI + '/' + include[2];
 					include[2] = compactRelPath(include[2]);
-					if (Folder(include[2]).exists) includeFolder = Folder(include[2]);
-					else stat(parsed.errors, src.join(':'), 'Folder \'' + decodeURI(include[2]) + '\' is not found.', -1);
+					if (Folder(include[2]).exists) {
+						includeFolder = Folder(include[2]);
+					} else {
+						stat(parsed.errors, src.join(':'), 'Folder \''
+							+ decodeURI(include[2]) + '\' is not found.', -1);
+					}
 				} else {
 					stat(parsed.errors, src.join(':'), '\'' + record + '\' is malformed (see docs).', -1);
 				}
@@ -74,7 +78,8 @@ function parseDataFile(dataFile, defaultName) {
 					if (File(include[2]).exists) {
 						includeFile = File(include[2]);
 					} else {
-						stat(parsed.errors, src.join(':'), 'File \'' + decodeURI(include[2]) + '\' is not found.', -1);
+						stat(parsed.errors, src.join(':'), 'File \''
+							+ decodeURI(include[2]) + '\' is not found.', -1);
 						return;
 					}
 				} else {
@@ -113,7 +118,7 @@ function parseDataFile(dataFile, defaultName) {
  * @returns {File|void} - File object if found, else `undefined`.
  */
 function getDataFile(name, skipLocal) {
-	var file = '';
+	var file;
 	var doc = app.activeDocument;
 	var script = (function () { try { return app.activeScript; } catch (e) { return new File(e.fileName); } }());
 	var docHasPath = (function () {

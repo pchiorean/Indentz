@@ -1,6 +1,6 @@
 /*
-	Show DNP layers 23.5.23
-	(c) 2020-2023 Paul Chiorean <jpeg@basement.ro>
+	Show DNP layers 26.12.12
+	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Shows DO-NOT-PRINT layers.
 
@@ -34,10 +34,11 @@ if (app.documents.length === 0) exit();
 		caseSensitive = (caseSensitive === undefined) ? false : caseSensitive;
 		for (var i = 0, n = array.length; i < n; i++) {
 			if (RegExp('^' + array[i]
-				.replace(/[|^$(.)[\]{+}\\]/g, '\\$&')       // Escape regex tokens, pass '*' and '?'
-				.replace(/\*/g, '.*').replace(/\?/g, '.') + // '*' and '?' wildcards
-				'$', caseSensitive ? '' : 'i'               // Case sensitivity flag
-			).test(searchValue)) return true;
+				.replace(/[|^$(.)[\]{+}\\]/g, '\\$&')     // Escape regex tokens, pass '*' and '?'
+				.replace(/\*/g, '.*').replace(/\?/g, '.') // '*' and '?' wildcards
+				+ '$', caseSensitive ? '' : 'i'           // Case sensitivity flag
+				).test(searchValue)
+			) return true;
 		}
 		return false;
 	}

@@ -1,19 +1,16 @@
-/* eslint-disable no-unused-vars */
-
 /**
  * Displays a message in a resizable, scrollable list with optional filtering and/or compact mode.
  * Inspired by this snippet by Peter Kahrel:
  * http://web.archive.org/web/20100807190517/http://forums.adobe.com/message/2869250#2869250
- * @version 26.12.10
+ * @version 26.12.12
  * @author Paul Chiorean <jpeg@basement.ro>
  * @license MIT
  * @param {string|string[]} message - Message to be displayed. Can be a string or a strings array.
  * @param {string} [title] - Dialog title. (Optional.)
- * @param {boolean|'auto'} [showFilter=false] - If `true` it shows a filter field; `auto` shows it automatically if there
- * are more than 20 lines; wildcards: `?` (any character), space and `*` (AND), `|` (OR). (Optional.)
+ * @param {boolean|'auto'} [showFilter=false] - If `true` it shows a filter field; `auto` shows it automatically
+ * if there are more than 20 lines; wildcards: `?` (any character), space and `*` (AND), `|` (OR). (Optional.)
  * @param {boolean} [showCompact=false] - If `true` duplicates are removed and the message is sorted. (Optional.)
  */
-
 function report(message, title, showFilter, showCompact) {
 	var ui, search, list, listTop, searchWidth, searchHeight, searchTop, lastWidth, lastHeight, resizing;
 	var windowBounds = getWindowBounds();
@@ -78,7 +75,8 @@ function report(message, title, showFilter, showCompact) {
 			ui.close();
 		};
 		ui.actions.add('button { text: "Close", properties: { name: "ok" } }');
-		ui.actions.preferredSize = ui.actions.minimumSize = ui.actions.maximumSize = [ 160 + ui.actions.spacing, 24 ];
+		ui.actions.preferredSize = ui.actions.minimumSize = ui.actions.maximumSize
+			= [ 160 + ui.actions.spacing, 24 ];
 		ui.actions.ok.preferredSize = ui.actions.ok.minimumSize = ui.actions.ok.maximumSize = [ 80, 24 ];
 		ui.actions.ok.active = true;
 
@@ -137,7 +135,7 @@ function report(message, title, showFilter, showCompact) {
 		}
 	}
 
-	// Fit the initial window to 80% of the primary screen; resizing is unconstrained
+	// Constrain the initial window to 80% of the primary screen; resizing is unconstrained
 	function fitToScreen() {
 		var screen, width, height, i;
 		for (i = 0; i < $.screens.length; i++) {
@@ -174,7 +172,12 @@ function report(message, title, showFilter, showCompact) {
 			if (list.maximumSize.width < listWidth + (constrained ? 1 : 0))
 				list.maximumSize.width = listWidth + (constrained ? 1 : 0);
 			// Refresh the native text viewport after dragging past the window minimum.
-			if (constrained) list.bounds = [ listLeft, listTop, listLeft + listWidth + 1, listTop + listHeight + 1 ];
+			if (constrained) {
+				list.bounds = [
+					listLeft, listTop,
+					listLeft + listWidth + 1, listTop + listHeight + 1
+				];
+			}
 			list.bounds = [ listLeft, listTop, listLeft + listWidth, listTop + listHeight ];
 			list.maximumSize.width = listWidth;
 			if (search) {

@@ -1,6 +1,6 @@
 /*
-	GetBounds 23.9.22
-	(c) 2021-2023 Paul Chiorean <jpeg@basement.ro>
+	GetBounds 26.12.12
+	(c) 2021-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Returns an object containing the geometric bounds of the given page, its parent spread,
 	and miscellaneous page boxes, using the current measurement units:
@@ -92,9 +92,8 @@ function getBounds(page) {
 				(page.side === PSO.LEFT_HAND) ? page.bounds[3] - margins.left : page.bounds[3] - margins.right
 			],
 			visible: (function () {
-				var frame, i, n;
+				var bounds, frame, i, n;
 				var frames = page.pageItems.everyItem().getElements();
-				var bounds = [];
 				var f = [];
 				while ((frame = frames.shift()))
 					if (visAreaRE.test(frame.label) || visAreaRE.test(frame.name)) f.push(frame);
@@ -116,9 +115,8 @@ function getBounds(page) {
 				return bounds;
 			}()),
 			safety: (function () {
-				var frame, i, n;
+				var bounds, frame, i, n;
 				var frames = page.pageItems.everyItem().getElements();
-				var bounds = [];
 				var f = [];
 				while ((frame = frames.shift()))
 					if (safeAreaRE.test(frame.label) || safeAreaRE.test(frame.name)) f.push(frame);
@@ -155,9 +153,8 @@ function getBounds(page) {
 		spread: {
 			size: [ fPg.bounds[0], fPg.bounds[1], lPg.bounds[2], lPg.bounds[3] ],
 			margins: (function () {
-				var fm, lm, m, i, n;
+				var bounds, fm, lm, m, i, n;
 				var p = page.parent.pages;
-				var bounds = [];
 				for (i = 0, n = p.length; i < n; i++) {
 					m = p[i].marginPreferences;
 					if (m.top + m.left + m.bottom + m.right > 0) { fm = p[i]; break; }
@@ -184,9 +181,8 @@ function getBounds(page) {
 				return bounds;
 			}()),
 			visible: (function () {
-				var frame, i, n;
+				var bounds, frame, i, n;
 				var frames = page.parent.pageItems.everyItem().getElements();
-				var bounds = [];
 				var f = [];
 				while ((frame = frames.shift()))
 					if (visAreaRE.test(frame.label) || visAreaRE.test(frame.name)) f.push(frame);
@@ -204,9 +200,8 @@ function getBounds(page) {
 				return bounds;
 			}()),
 			safety: (function () {
-				var frame, i, n;
+				var bounds, frame, i, n;
 				var frames = page.parent.pageItems.everyItem().getElements();
-				var bounds = [];
 				var f = [];
 				while ((frame = frames.shift()))
 					if (safeAreaRE.test(frame.label) || safeAreaRE.test(frame.name)) f.push(frame);
