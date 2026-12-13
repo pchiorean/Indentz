@@ -1,5 +1,5 @@
 /*
-	Add/merge swatches 26.11.30
+	Add/merge swatches 26.12.12
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Adds/merges swatches using a 5-column TSV file named `swatches.tsv`:
@@ -62,7 +62,7 @@ app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT
 function main() {
 	var title = 'Add/merge swatches';
 	var dataFileName = [ 'swatches.tsv', 'swatches.txt' ];
-	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
+	var VERBOSE = ScriptUI.environment.keyboardState.ctrlKey;
 	var file, messages, progressBar, parsed, rec, colors, colorNames, oldRedraw, i;
 	var cancelled = false;
 	var data = { records: [], status: { info: [], warn: [], error: [] } };
@@ -79,17 +79,15 @@ function main() {
 	};
 	var patternCache = {};
 
-	if (!docHasPath && VERBOSITY > 1)
+	if (!docHasPath && VERBOSE)
 		alert('Can\'t get document path.\nThe default swatch substitution list will be used.');
 
 	// Get raw data from TSV
 	if (!(file = getDataFile(dataFileName))) { // No data file found
-		if (VERBOSITY > 1) {
-			alert('Can\'t locate a substitution list \''
-				+ (dataFileName.constructor.name === 'Array' ? dataFileName.join('\' or \'') : dataFileName)
-				+ '\'.\nThe file must be saved in the current folder, on the desktop, or next to the script. '
-				+ 'Check docs for details.');
-		}
+		alert('Can\'t locate a substitution list \''
+			+ (dataFileName.constructor.name === 'Array' ? dataFileName.join('\' or \'') : dataFileName)
+			+ '\'.\nThe file must be saved in the current folder, on the desktop, or next to the script. '
+			+ 'Check docs for details.');
 		exit();
 	}
 	parsed = parseDataFile(file, dataFileName);
@@ -223,7 +221,7 @@ function main() {
 				colors.push(newSwatch); // Keep the cached list in sync
 				colorNames.push(newSwatch.name.toLowerCase());
 				counter.add++;
-				if (VERBOSITY > 1) stat(data.status, rec.source, 'Added \'' + newSwatch.name + '\'.', 0);
+				if (VERBOSE) stat(data.status, rec.source, 'Added \'' + newSwatch.name + '\'.', 0);
 			} catch (e) {
 				stat(data.status, rec.source, 'Could not add \'' + name + '\'.'
 					+ ' Reason: ' + e.toString().replace(/\r|\n/g, '\u00B6'), 1);
@@ -248,7 +246,7 @@ function main() {
 				c.remove(newSwatch);
 				colors[j] = null; // Removed colors are no longer valid
 				counter.merge++;
-				if (VERBOSITY > 1) {
+				if (VERBOSE) {
 					stat(data.status, rec.source,
 						'Merged \'' + oldName + '\' with \'' + newSwatch.name + '\'.', 0);
 				}
@@ -304,12 +302,12 @@ function main() {
 	function finish() {
 		if (cancelled) exit();
 
-		if (VERBOSITY > 0) {
+		if (VERBOSE) {
 			messages = data.status.warn;
-			if (VERBOSITY > 1) messages = messages.concat(data.status.info);
+			messages = messages.concat(data.status.info);
 			if (messages.length > 0)
 				report(messages, 'Swatches: ' + counter.add + ' added | ' + counter.merge + ' merged', 'auto');
-			else if (VERBOSITY > 1 && (counter.add + counter.merge) === 0) alert('No swatches added or merged.');
+			else if ((counter.add + counter.merge) === 0) alert('No swatches added or merged.');
 		}
 	}
 }

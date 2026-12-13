@@ -1,5 +1,5 @@
 /*
-	Add/merge layers 26.11.30
+	Add/merge layers 26.12.12
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Adds/merges layers using a 7-column TSV file named `layers.tsv`:
@@ -61,7 +61,7 @@ function main() {
 	var file, messages, oldActiveLayer, newLayer, tmpLayer, oldRedraw, parsed, rec, i;
 	var title = 'Add/merge layers';
 	var dataFileName = [ 'layers.tsv', 'layers.txt' ];
-	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
+	var VERBOSE = ScriptUI.environment.keyboardState.ctrlKey;
 	var cancelled = false;
 	var layerColors = (function () {
 		var colors = {};
@@ -78,17 +78,15 @@ function main() {
 		return ret;
 	}());
 
-	if (!docHasPath && VERBOSITY > 1)
+	if (!docHasPath && VERBOSE)
 		alert('Can\'t get document path.\nThe default layer substitution list will be used.');
 
 	// Get raw data from TSV
 	if (!(file = getDataFile(dataFileName))) { // No data file found
-		if (VERBOSITY > 1) {
-			alert('Can\'t locate a substitution list \''
-				+ (dataFileName.constructor.name === 'Array' ? dataFileName.join('\' or \'') : dataFileName)
-				+ '\'.\nThe file must be saved in the current folder, on the desktop, or next to the script. '
-				+ 'Check docs for details.');
-		}
+		alert('Can\'t locate a substitution list \''
+			+ (dataFileName.constructor.name === 'Array' ? dataFileName.join('\' or \'') : dataFileName)
+			+ '\'.\nThe file must be saved in the current folder, on the desktop, or next to the script. '
+			+ 'Check docs for details.');
 		exit();
 	}
 	parsed = parseDataFile(file, dataFileName);
@@ -125,7 +123,7 @@ function main() {
 				tmpLayer = doc.layers.item(data.records[i + 1].name);
 				if (tmpLayer.isValid && (newLayer.index > tmpLayer.index)) {
 					newLayer.move(LocationOptions.BEFORE, tmpLayer);
-					if (VERBOSITY > 1) {
+					if (VERBOSE) {
 						stat(data.status, rec.source,
 							'Moved \'' + newLayer.name + '\' above \'' + tmpLayer.name + '\'.', 0);
 					}
@@ -159,7 +157,7 @@ function main() {
 			if (!(tmpLayer = doc.layers.item(rec.name)).isValid) continue;
 			if (tmpLayer.index > 0) {
 				tmpLayer.move(LocationOptions.AT_BEGINNING);
-				if (VERBOSITY > 1) stat(data.status, rec.source, 'Moved \'' + tmpLayer.name + '\' at top.', 0);
+				if (VERBOSE) stat(data.status, rec.source, 'Moved \'' + tmpLayer.name + '\' at top.', 0);
 			}
 		}
 
@@ -172,7 +170,7 @@ function main() {
 			if (!(tmpLayer = doc.layers.item(rec.name)).isValid) continue;
 			if (tmpLayer.index < (doc.layers.length - 1)) {
 				tmpLayer.move(LocationOptions.AT_END);
-				if (VERBOSITY > 1) stat(data.status, rec.source, 'Moved \'' + tmpLayer.name + '\' at bottom.', 0);
+				if (VERBOSE) stat(data.status, rec.source, 'Moved \'' + tmpLayer.name + '\' at bottom.', 0);
 			}
 		}
 	} finally {
@@ -225,7 +223,7 @@ function main() {
 				locked:     isLocked
 			});
 			counter.add++;
-			if (VERBOSITY > 1) stat(data.status, rec.source, 'Added \'' + targetLayer.name + '\'.', 0);
+			if (VERBOSE) stat(data.status, rec.source, 'Added \'' + targetLayer.name + '\'.', 0);
 		}
 		// Merge variants
 		layers = doc.layers.everyItem().getElements();
@@ -240,7 +238,7 @@ function main() {
 			if (targetLayer.visible !== oldLayerVisibility) targetLayer.visible = oldLayerVisibility;
 			if (oldName !== targetLayer.name) {
 				counter.merge++;
-				if (VERBOSITY > 1) {
+				if (VERBOSE) {
 					stat(data.status, rec.source,
 						'Merged \'' + oldName + '\' with \'' + targetLayer.name + '\'.', 0);
 				}
@@ -285,12 +283,12 @@ function main() {
 	function finish() {
 		if (cancelled) exit();
 
-		if (VERBOSITY > 0) {
+		if (VERBOSE) {
 			messages = data.status.warn;
-			if (VERBOSITY > 1) messages = messages.concat(data.status.info);
+			messages = messages.concat(data.status.info);
 			if (messages.length > 0)
 				report(messages, 'Layers: ' + counter.add + ' added | ' + counter.merge + ' merged', 'auto');
-			else if (VERBOSITY > 1 && (counter.add + counter.merge) === 0) alert('No layers added or merged.');
+			else if ((counter.add + counter.merge) === 0) alert('No layers added or merged.');
 		}
 	}
 }

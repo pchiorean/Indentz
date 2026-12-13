@@ -57,7 +57,7 @@ app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT
 function main() {
 	var title = 'Resetting layers state';
 	var dataFileName = [ 'layers.tsv', 'layers.txt' ];
-	var VERBOSITY = ScriptUI.environment.keyboardState.ctrlKey ? 2 : 1; // 0: only errors, 1: + warnings, 2: + infos
+	var VERBOSE = ScriptUI.environment.keyboardState.ctrlKey;
 	var layerColors = (function () {
 		var colors = {};
 		var colorName;
@@ -77,17 +77,15 @@ function main() {
 		return ret;
 	}());
 
-	if (!docHasPath && VERBOSITY > 1)
+	if (!docHasPath && VERBOSE)
 		alert('Can\'t get document path.\nThe default layer substitution list will be used.');
 
 	// Get raw data from TSV
 	if (!(file = getDataFile(dataFileName))) { // No data file found
-		if (VERBOSITY > 1) {
-			alert('Can\'t locate a substitution list \''
-				+ (dataFileName.constructor.name === 'Array' ? dataFileName.join('\' or \'') : dataFileName)
-				+ '\'.\nThe file must be saved in the current folder, on the desktop, or next to the script. '
-				+ 'Check docs for details.');
-		}
+		alert('Can\'t locate a substitution list \''
+			+ (dataFileName.constructor.name === 'Array' ? dataFileName.join('\' or \'') : dataFileName)
+			+ '\'.\nThe file must be saved in the current folder, on the desktop, or next to the script. '
+			+ 'Check docs for details.');
 		exit();
 	}
 	parsed = parseDataFile(file, dataFileName);
@@ -122,12 +120,12 @@ function main() {
 	}
 
 	// Closing up
-	if (VERBOSITY > 0) {
+	if (VERBOSE) {
 		messages = data.status.warn;
-		if (VERBOSITY > 1) messages = messages.concat(data.status.info);
+		messages = messages.concat(data.status.info);
 		if (messages.length > 0)
 			report(messages, 'Layers: ' + counter + ' changed', 'auto');
-		else if (VERBOSITY > 1 && counter === 0) alert('No layers changed.');
+		else if (counter === 0) alert('No layers changed.');
 	}
 
 	function checkRecord(/*array*/record) {
