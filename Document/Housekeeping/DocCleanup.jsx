@@ -1,8 +1,11 @@
 ﻿/*
-	Document cleanup 26.12.01
+	Document cleanup 26.12.12
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
-	Changes some settings, cleans up swatches/layers/pages and other things.
+	Sets default preferences and removes unused swatches, layers,
+	pages, and other stuff in the active document.
+
+	The opposite of DocDefaults.
 
 	Released under MIT License:
 	https://choosealicense.com/licenses/mit/

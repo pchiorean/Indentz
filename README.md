@@ -336,25 +336,43 @@ Many scripts in this collection assume these settings as defaults because they s
 
 <sub>⌘ _Suggested shortcut:_ F2</sub>
 
-Performs a sequence of actions designed to bring the document to an approximately 'clean' state:
+Runs a sequence of actions that brings the document to an approximately 'clean' state:
 
 - Sets default preferences by running [**SetDefaultPrefs**](#setdefaultprefs);
 - Unlocks all objects and resets their scaling to 100%;
 - Deletes hidden objects (after confirmation);
 - Deletes empty frames (after confirmation);
-- Deletes unused swatches, layers and spreads;
+- Deletes unused swatches, layers, and spreads;
 - Converts empty text frames to generic frames;
 - Converts empty frames to graphic frames;
-- Resets default transparency effects;
-- Resets the visible/printable/locked status of layers;
+- Resets the default transparency effects;
+- Resets the remaining layers to their default state by running [**ResetLayers**](#resetlayers);
 - Hides 'invisible' characters;
-- Turns off URLs auto-updating;
-- Sets document units from the filename;
-- Sets the pasteboard margins.
+- Turns off automatic URL updating;
+- Detects the document units from the filename;
+- Compacts the pasteboard size.
+
+The opposite of **DocDefaults**.
+
+#### **DocDefaults**
+
+<sub>⌘ _Suggested shortcut:_ ⌥F2</sub>
+
+Runs a sequence of actions that prepares the document for editing:
+
+- Sets default preferences by running [**SetDefaultPrefs**](#setdefaultprefs);
+- Adds layers by running [**AddLayers**](#addlayers);
+- Adds swatches by running [**AddSwatches**](#addswatches);
+- Replaces fonts by running [**ReplaceFonts**](#replacefonts);
+- Sets the RGB color profile to **sRGB IEC61966-2.1** and the CMYK profile to **ISO Coated v2 (ECI)**, falling back to **Coated FOGRA39 (ISO 12647-2:2004)** if it is unavailable;
+- Detects the page dimensions from the filename by running [**PageSizeFromFilename**](#pagesizefromfilename);
+- Enlarges the pasteboard size.
+
+The opposite of **DocCleanup**.
 
 #### **OverrideMasterItems**
 
-Overrides master items on all pages.
+Overrides master items on all pages and deletes unused masters.
 
 #### **RemoveScriptLabels**
 

@@ -13,7 +13,8 @@ Name                             |     Fn | Description
 **AlignToTR**                    |   Num9 | Aligns the selected objects to the top-right of the 'Align To' setting
 **Clip**                         |  Num\* | Clips selected objects in a clipping frame (or releases them if already clipped)
 **ClipRelease**                  | ⌃Num\* | Releases selected objects from their clipping frames
-**DocCleanup**                   |     F2 | Changes some settings, cleans up swatches/layers/pages and other things
+**DocCleanup**                   |     F2 | Sets default prefs, cleans up layers/swatches/pages and other stuff
+**DocDefaults**                  |    ⌥F2 | Sets default prefs, prepares layers/swatches/fonts and page dimensions
 **DumpLayers**                   |        | Saves document's layers to a TSV file compatible with **AddLayers**
 **DumpLinks**                    |        | Saves document's links to a TSV file compatible with **ReplaceLinks**
 **DumpSwatches**                 |        | Saves document's swatches to a TSV file compatible with **AddSwatches**
