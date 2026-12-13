@@ -15,10 +15,10 @@ These TSV data files can have several non-standard features that will confuse Ex
 - Blank lines are ignored; everything after a `#` is ignored (comments);
 - Fields can be visually aligned using spaces that will be ignored during processing (I use [VS Code](https://code.visualstudio.com) with [Rainbow CSV](https://marketplace.visualstudio.com/items?itemName=mechatroner.rainbow-csv) to work with TSVs);
 - A very long line can be split across multiple lines by adding a backslash (`\`) at the end of each segment;
-- A line may also be a directive:
-  - **`@includepath`** `base/path/` – sets a base path for subsequent `@include` directives with relative paths; the path may be absolute or relative to the data file folder;
-  - **`@include`** `path/to/another.tsv` – includes another TSV file at this position; the path may be absolute or relative to the data file folder (or to a `base/path/` set previously);
-  - **`@defaults`** – includes the _default_ data file (see above).
+- A line can also be a directive:
+  - **`@includepath`** `base/path/` – sets the base path used by later `@include` directives with relative paths; the path may be absolute or relative to the data file's folder;
+  - **`@include`** `path/to/another.tsv` – includes another TSV file at this position; the path may be absolute or relative to the data file's folder, or relative to a base path set earlier;
+  - **`@defaults`** – inserts the _default_ data file (see above).
 
 <details><summary><strong>Sample</strong></summary>
 
@@ -26,7 +26,7 @@ These TSV data files can have several non-standard features that will confuse Ex
 
 </details>
 
-**Visible area** or **Safety area:** These are frames used to visually mark the visible part of a layout or its safety/type area; several scripts use them as reference for certain actions. The frames can be created manually (simply name them **\<visible area\>** or **\<safety area\>**), or automatically generated from the document name or page margins (details below). Some scripts in the [**Export**](#export) section can show or hide these frames.
+**Visible area** or **Safety area:** These are frames used to visually mark the visible part of a layout or its safety/type area; several scripts use them as reference for certain actions. The frames can be created manually (name them **\<visible area\>** or **\<safety area\>**), or generated automatically from the document name or page margins (see below). Some scripts in the [**Export**](#export) section can show or hide these frames.
 
 The scripts are organized into three categories based on their scope: document/spread/page-level, object-level, and miscellaneous, making it easier to navigate through the large number of files.
 
@@ -54,7 +54,7 @@ Adds a set of layers defined in a 7-columns [TSV data file](#tsv) named `layers.
 
 **Legend:**
 
-- **Name**: Layer name; a dot prefix lets [**QuickExport**](#quickexport) optionally hide the layer during document export;
+- **Name**: Layer name; a dot prefix lets [**QuickExport**](#quickexport) to optionally hide the layer during document export;
 - **Color**: Layer color (defaults to `Light Blue`);
 - **Visible**: `yes` or `no` (defaults to `yes`);
 - **Printable**: `yes` or `no` (defaults to `yes`);
@@ -531,7 +531,7 @@ When a document name ends with a _separator_ (space, dot, underscore, or hyphen)
 
 Your document may have multiple option-specific layers (e.g., for different languages). This script splits document spreads by these options, creating individual spreads for each one, or combines them by merging them into a single spread (just run the script repeatedly).
 
-The options are autodetected from layer names; just use a colon (`:`) to specify them with this format: `<layer name>:<option>` – for example, **language: de_CH**, **language: fr_CH**, **language: it_CH** for Swiss German, French, and Italian options:
+The options are autodetected from layer names; just use a colon (`:`) to specify them with this format: `<layer name>:<option>` – for example, **locale: de-CH**, **locale: fr-CH**, **locale: it-CH** for Swiss German, French, and Italian options:
 
 ![Show/Hide Options](.img/script-showhideoptions.png)
 
@@ -794,9 +794,11 @@ Blank lines are ignored; everything after a `#` (comments) is ignored.
 1. Clone or download from **Code ‣ Download ZIP**.
 2. In InDesign open **Window ‣ Utilities ‣ Scripts**.
 3. Right-click on folder **User** and select **Reveal in Finder/Explorer**.
-4. Copy **Indentz** to this folder.
+4. Copy **Indentz** to this folder, replacing older versions.
 
 ⚠️️ **Warning:** Many scripts use dynamically linked functions from `lib/`, so the folder structure should be maintained after downloading the repository. If you instead download a [release](https://github.com/pchiorean/Indentz/releases)[^2] (which is statically linked), you can use each script independently.
+
+💡 **Tip:** You can easily create a static release by running `node tools/build-release.mjs` from the root folder.
 
 ## Acknowledgements
 
@@ -809,7 +811,7 @@ Special thanks to Adrian Frigioiu and others for bug reports and feedback.
 © 2020-2026 Paul Chiorean \<jpeg@basement.ro\>.\
 The code is released under the [MIT License](License.txt).
 
-<sub>Last updated: December 11, 2026</sub>
+<sub>Last updated: December 13, 2026</sub>
 
 [^1]: The value is configurable by editing the constant `SNAP_PCT` from **fitTo()**.
 
