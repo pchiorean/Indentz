@@ -1,8 +1,8 @@
 # Indentz
 
-A collection of InDesign scripts I use to speed up the repetitive or tedious parts of my DTP workflow. They target short documents of a few pages – not long, text-heavy documents that depend on styles and master pages. Each script runs with as little interaction as possible aside from essential warnings – many are meant to be triggered by a [keyboard shortcut](https://creativepro.com/assigning-keyboard-shortcuts-scripts/). Tested on macOS with Adobe InDesign 2020–2027.
+A collection of InDesign scripts I use to speed up the repetitive or tedious parts of my DTP workflow. They are aimed at short documents of a few pages – not long, text-heavy documents that depend on styles and master pages. I keep to the KISS principle, so the scripts stay simple. The vast majority are meant to be triggered by a [keyboard shortcut](https://creativepro.com/assigning-keyboard-shortcuts-scripts/) with a single undo step.
 
-I'm a graphic designer, not a professional programmer – I started writing these scripts at the beginning of the COVID-19 pandemic – so expect the occasional bug or oversight. If you run into one, please open an [issue](https://github.com/pchiorean/Indentz/issues).
+I'm a graphic designer, not a programmer – I started learning to program at the beginning of the COVID-19 pandemic – so expect the occasional bug or oversight. If you hit a bug, please open an [issue](https://github.com/pchiorean/Indentz/issues).
 
 ## Prerequisites
 
