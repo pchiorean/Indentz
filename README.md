@@ -1,24 +1,24 @@
 # Indentz
 
-This is a collection of InDesign scripts that I use to improve my DTP workflow, which often involves repetitive, tedious, or time-consuming tasks. Designed primarily for single-page documents rather than long, text-heavy ones, these simple scripts run with minimal user interaction (except for essential warnings) and are designed to be triggered via [keyboard shortcuts](https://creativepro.com/assigning-keyboard-shortcuts-scripts/). Tested in Adobe InDesign CC 2020–2027 on Mac.
+A collection of InDesign scripts I use to speed up the repetitive or tedious parts of my DTP workflow. They target short documents of a few pages – not long, text-heavy documents that depend on styles and master pages. Each script runs with as little interaction as possible aside from essential warnings – many are meant to be triggered by a [keyboard shortcut](https://creativepro.com/assigning-keyboard-shortcuts-scripts/). Tested on macOS with Adobe InDesign 2020–2027.
 
-I'm a graphic designer, not a programmer (I started doing this at the beginning of the Covid-19 pandemic), so be prepared for some bugs and oversights (please create an [issue](https://github.com/pchiorean/Indentz/issues) if you encounter one, though!).
+I'm a graphic designer, not a professional programmer – I started writing these scripts at the beginning of the COVID-19 pandemic – so expect the occasional bug or oversight. If you run into one, please open an [issue](https://github.com/pchiorean/Indentz/issues).
 
 ## Prerequisites
 
-Most scripts require at least one open document, and some require at least one object to be selected.
+Most scripts require an open document; some also require a selection.
 
-<span id="tsv">**Data files:**</span> Several scripts read data from TSV files, searching in this order: _local_ files (current or parent folder; local files starting with `_` are prioritized), then _default_ ones (on the desktop, in the script folder or **Indentz** root).
+<span id="tsv">**Data files:**</span> Several scripts read data from TSV files, searching in this order: _local_ files (in the current or parent folder; names beginning with `_` take precedence), then _default_ files (on the desktop, in the script folder, or in the **Indentz** root).
 
-These TSV data files can have several non-standard features that will confuse Excel et al.:
+These data files support several non-standard features that confuse Excel and similar spreadsheet applications:
 
-- Blank lines are ignored; everything after a `#` is ignored (comments);
-- Fields can be visually aligned using spaces that will be ignored during processing (I use [VS Code](https://code.visualstudio.com) with [Rainbow CSV](https://marketplace.visualstudio.com/items?itemName=mechatroner.rainbow-csv) to work with TSVs);
-- A very long line can be split across multiple lines by adding a backslash (`\`) at the end of each segment;
-- A line can also be a directive:
-  - **`@includepath`** `base/path/` – sets the base path used by later `@include` directives with relative paths; the path may be absolute or relative to the data file's folder;
-  - **`@include`** `path/to/another.tsv` – includes another TSV file at this position; the path may be absolute or relative to the data file's folder, or relative to a base path set earlier;
-  - **`@defaults`** – inserts the _default_ data file (see above).
+- Blank lines are ignored, as is everything after a `#` (comments);
+- Fields may be padded with spaces for visual alignment; the padding is ignored during processing (I use [VS Code](https://code.visualstudio.com) with [Rainbow CSV](https://marketplace.visualstudio.com/items?itemName=mechatroner.rainbow-csv));
+- A line that is too long can be split by ending each segment with a backslash (`\`);
+- A line can instead be a directive:
+  - `@includepath base/path/` – sets the base path for subsequent `@include` directives with relative paths; the path may be absolute or relative to the data file's folder;
+  - `@include path/to/another.tsv` – inserts another TSV file at this position; the path may be absolute, relative to the data file's folder, or relative to a base path set earlier;
+  - `@defaults` – inserts the _default_ data file (see above).
 
 <details><summary><strong>Sample</strong></summary>
 
@@ -26,9 +26,9 @@ These TSV data files can have several non-standard features that will confuse Ex
 
 </details>
 
-**Visible area** or **Safety area:** These are frames used to visually mark the visible part of a layout or its safety/type area; several scripts use them as reference for certain actions. The frames can be created manually (name them **\<visible area\>** or **\<safety area\>**), or generated automatically from the document name or page margins (see below). Some scripts in the [**Export**](#export) section can show or hide these frames.
+**Visible area** and **Safety area:** Frames that visually mark the visible part of a layout or its safety/type area; several scripts use them as a reference. Create one manually by naming a frame `<visible area>` or `<safety area>`, or let it be generated automatically from the document name or page margins (see below). Some scripts in the [**Export**](#export) section can show or hide these frames.
 
-The scripts are organized into three categories based on their scope: document/spread/page-level, object-level, and miscellaneous, making it easier to navigate through the large number of files.
+The scripts are grouped by scope into three categories – document/spread/page-level, object-level, and miscellaneous – to make the collection easier to navigate.
 
 ## Document
 
@@ -60,7 +60,7 @@ Adds a set of layers defined in a 7-columns [TSV data file](#tsv) named `layers.
 - **Printable**: `yes` or `no` (defaults to `yes`);
 - **Locked**: `yes` or `no` (defaults to `yes`);
 - **Order**: `above` or `below` existing layers, or `top`/`bottom` (defaults to `above`);
-- **Variants**: A list of layers separated by commas that will be merged with the base layer; it's case insensitive and can take simple wildcards (`?` for exactly one character and `*` for zero or more characters).
+- **Variants**: A list of layers separated by commas that will be merged with the base layer. Matching is case-insensitive and accepts two wildcards: `?` matches exactly one character, `*` matches zero or more.
 
 💡 **Tips:**
 - You can use [**DumpLayers**](#dumplayers) to save a tab delimited list of swatches from the active document.
@@ -87,9 +87,9 @@ Adds a set of swatches defined in a 5-columns [TSV data file](#tsv) named `swatc
   - 3 values in 0–255 range for RGB;
   - 4 values in 0–100 range for CMYK;
   - 3 values in 0–100 (L), –128–127 (A and B) range for Lab.
-- **Variants**: a list of swatches separated by commas that will be replaced by the base swatch; it's case insensitive and can take simple wildcards (`?` for exactly one character and `*` for zero or more characters).
+- **Variants**: a list of swatches separated by commas that will be replaced by the base swatch. Matching is case-insensitive and accepts two wildcards: `?` matches exactly one character, `*` matches zero or more.
 
-Every swatch automatically gets three implicit variants: its lowercase name (this also fixes case variations), its Color Value Name ('C=X M=X Y=X K=X' or 'R=X G=X B=X' or 'L=X a=X b=X') and its alternative spelling ('cXmXyXkX' or 'rXgXbX' or 'lXaXbX'). So, if you have this line:
+Every swatch automatically gets three implicit variants: its lowercase name (this also fixes case variations), its Color Value Name ('C= M= Y= K=' or 'R= G= B=' or 'L= a= b=') and its alternative spelling ('cXmXyXkX' or 'rXgXbX' or 'lXaXbX'). So, if you have this line:
 
 |Name|Color Model|Color Space|Values|Variants|
 |:-|:-|:-|:-|:-|
@@ -121,25 +121,28 @@ Replaces document fonts using a 4-columns [TSV data file](#tsv) named `fonts.tsv
 
 Replaces document links using a 2-columns [TSV data file](#tsv) named `links.tsv` ([sample](Samples/links.tsv)):
 
-| Relink to                       | Document links               |
-|:--------------------------------|:-----------------------------|
-| **/absolute/path/to/img1.psd**  | img1_lowres.jpg, img1-rgb.\* |
-| **img2.psd**                    | img2.\*                      |
-| **`@includepath` `base/path/`** |                              |
-| **img3.psd**                    |                              |
-| **subfolder/img4.psd**          |                              |
-| ...                             |                              |
+| Relink to                      | Document links               |
+|:-------------------------------|:-----------------------------|
+| **/absolute/path/to/img1.psd** | img1_lowres.jpg, img1-rgb.\* |
+| **img2.psd**                   | img2.\*                      |
+| **`@includepath base/path/`**  |                              |
+| **img3.psd**                   |                              |
+| **subfolder/img4.psd**         |                              |
+| ...                            |                              |
 
 **Legend:**
 
 - **Relink to:**
-  - An absolute path of the form `/absolute/path/to/img1.psd`;
-  - A relative path which is:
-    - relative by default to the document **`Links`** folder (e.g., `img2.psd`);
-    - relative to the `base/path/` defined by a previous `@includepath` directive (e.g., `img3.psd` and `subfolder/img4.psd`).
-- **Links:** A list of filenames separated by commas, that if present in the document, will be replaced with the link from the first column; it's case insensitive and can take simple wildcards (`?` for exactly one character and `*` for zero or more characters). The script will also automatically match the _filenames_ from the first column, so **Links** can be empty – e.g., if `img4.psd` appears in the document, it will be replaced by the one in `subfolder/` (which is actually `base/path/subfolder/`, because the `@includepath` above it redefines the base path).
+  - An absolute path, such as `/absolute/path/to/img1.psd`;
+  - A relative path, resolved against:
+    - The document's **`Links`** folder by default (e.g., `img2.psd`);
+    - The `base/path/` set by a preceding `@includepath` directive (e.g., `img3.psd` and `subfolder/img4.psd`).
 
-⚠️ **Warning:** If a filename contains commas you must quote it.
+- **Document links:** A comma-separated list of file names. A name on this list that appears in the document is replaced with the target in the first column. Matching is case-insensitive and accepts two wildcards: `?` matches exactly one character, `*` matches zero or more.
+
+  The column can be empty because the script also matches the file name in **Relink to**. In the example, `img4.psd` in the document is relinked to `base/path/subfolder/img4.psd`, because the `@includepath` above it redefines the base path.
+
+⚠️ **Warning:** Enclose a file name in quotes if it contains commas or leading/trailing spaces.
 
 💡 **Tips:**
 - You can use [**DumpLinks**](#dumplinks) to save a list of links from the active document.
@@ -197,7 +200,7 @@ Saves a TSV file compatible with [**AddSwatches**](#addswatches) containing the 
 
 <sub>⌘ _Suggested shortcut:_ ⌃E</sub>
 
-Batch exports all open `.indd` documents or all documents from a selected folder using up to two customizable PDF presets. While Peter Kahrel's [**Batch Convert**](https://creativepro.com/files/kahrel/indesign/batch_convert.html) script is like a 'Swiss Army knife' export tool, this script is specifically designed to streamline workflows that need frequent PDF setting adjustments. It reduces the tedious clicking through multiple tabs and options in InDesign's native export dialog. (It also gave me a great opportunity to explore [ScriptUI](https://extendscript.docsforadobe.dev/user-interface-tools/scriptui-programming-model.html) development 😉).
+Batch-exports all open `.indd` documents – or, if no documents are open, all documents in a folder you select – using up to two user-defined PDF presets. It targets workflows that require frequent changes to PDF export settings, reducing the tedious clicking through multiple tabs and options in InDesign's native export dialog.
 
 ![Quick export](.img/script-quickexport.png)
 ![](.img/script-quickexport-legend.svg)
@@ -240,7 +243,7 @@ Two workflows are available, with options organized into several categories:
 
 - **Export as separate pages/spreads**: Creates individual PDF files for each page or spread instead of a single multi-page document.
 
-- **Overwrite existing files:** Overwrites files with matching names if saved to the same location. If unchecked, files will get unique names with incremented numbers – for example, if `Document_LowRes2.pdf` exists anywhere in the export folder or its subfolders, the new file will be named `Document_LowRes3.pdf`.
+- **Overwrite existing files:** Overwrites files with matching names if saved to the same location. If unchecked, it will add or increment a numeric index to the exported files – for example, if `Document_LowRes2.pdf` exists anywhere in the export folder or its subfolders, the new file will be named `Document_LowRes3.pdf`.
 
 **Source update:**
 
@@ -252,26 +255,30 @@ Two workflows are available, with options organized into several categories:
 
 - **Upgrade \[Converted\] documents**: Converts documents from older InDesign versions to the current version.
 
-💡 **Tip:** Settings are automatically saved each time you run the script. However, holding the **Opt/Alt** key while clicking **Start** will prevent settings from updating during the current session.
+💡 **Tips:**
+- If the document name ends with a separator (space, dot, underscore or hyphen) followed by one character per spread, those characters index the exported files in order: `Document_ABC.indd` with three spreads exports `Document_A_LowRes.pdf`, `Document_B_LowRes.pdf` and `Document_C_LowRes.pdf`.
+- Settings are automatically saved each time you run the script. Holding the **Opt/Alt** key while clicking **Start** will prevent settings from updating for the current session.
 
 #### **QuickPackage**
 
 <sub>⌘ _Suggested shortcut:_ ⌃⌥⇧⌘P</sub>
 
-Batch packages all open `.indd` documents or all documents from a selected folder. Each document gets a folder containing the packaged `.indd`, linked graphics, available fonts and color profiles, plus an IDML and a preview PDF. Fonts and links on hidden layers are included. Open documents with unsaved changes, converted documents and never-saved documents are saved before packaging. Open documents with missing assets remain open.
+Batch-packages all open `.indd` documents – or, if no documents are open, all documents in a folder you select. Each document is packaged into a folder containing the `.indd`, its assets (linked graphics, available fonts and color profiles), an IDML and a preview PDF. When more than three documents are packaged, the IDMLs and PDFs go into a subfolder of their own.
 
-Hold **Opt/Alt** to package the documents directly into the selected destination, sharing their asset folders. IDMLs or PDFs are placed in their own folder when more than three of that type are exported.
+Fonts and links on hidden layers are included. Documents that have unsaved changes, were converted, or have never been saved are saved before packaging. Open documents with missing assets remain open.
+
+Hold **Opt/Alt** to package the documents directly into the selected destination, where they share their asset folders.
 
 💡 **Tip:** The script will display a report if run while holding down the **Ctrl** key.
 
 #### **PrepareForExport**
 
-Hides all layers starting with either a dot or a hyphen, plus a hard-coded list of _do-not-print_ layers (see below). Additionally, it moves all page objects from **varnish**, **uv**, **foil**, **silver** and **white** to separate spreads and labels the spreads.
+Hides every layer whose name begins with a dot or a hyphen, along with a built-in list of _do-not-print_ layers (see below). It also moves all page objects on the **varnish**, **uv**, **foil**, **silver** and **white** layers to separate spreads and applies a label to each of those spreads.
 
 💡 **Tip:** The script is designed to be run with [**QuickExport**](#quickexport).
 
 #### **DNPLayersShow** and **DNPLayersHide**
-Shows or hides all layers starting with either a dot or a hyphen, plus a hard-coded list of _do-not-print_ layers:
+Shows or hides every layer whose name begins with a dot or a hyphen, along with a built-in list of _do-not-print_ layers:
 
 - **covered area\***
 - **visible area, rahmen, sicht\*, \*vi\?ib\***
@@ -289,9 +296,9 @@ Shows or hides all layers starting with either a dot or a hyphen, plus a hard-co
 
 #### **SetDefaultPrefs**
 
-Sets some preferences for the active document. You should customize them to your workflow by editing the script. Unfortunately the preferences are scattered in so many places that it's difficult for me to guide you – but [this](https://www.indesignjs.de/extendscriptAPI/indesign-latest/) will definitely help.
+Sets a set of opinionated default preferences for InDesign and for the active document. Customize them to your workflow by editing the script. The preferences are spread across so many parts of the object model that it is impractical to document each one here; [Gregor Fellenz' InDesign API reference](https://www.indesignjs.de/indesignapi/indesign/) will definitely help.
 
-Many scripts in this collection assume these settings as defaults because they suit _my_ environment – e.g., trying to scale a locked object/guide the script will fail for you but not for me, because I have **Prevent Selection of Locked Objects** enabled.
+Many scripts in this collection rely on these settings, because they match my environment – for example, a script that tries to scale a locked object or guide may fail on one setup and succeed on the other, depending on whether **Prevent Selection of Locked Objects** is enabled.
 
 <details><summary><strong>Preferences</strong></summary>
 
@@ -332,6 +339,22 @@ Many scripts in this collection assume these settings as defaults because they s
 > **Windows ‣ Type & Tables ‣ Paragraph:** Shading: Off
 </details>
 
+#### **DocDefaults**
+
+<sub>⌘ _Suggested shortcut:_ ⌥F2</sub>
+
+Runs a sequence of actions that prepares the document for editing:
+
+- Sets default preferences by running [**SetDefaultPrefs**](#setdefaultprefs);
+- Adds and merges layers by running [**AddLayers**](#addlayers);
+- Adds and merges swatches by running [**AddSwatches**](#addswatches);
+- Replaces fonts by running [**ReplaceFonts**](#replacefonts);
+- Sets the RGB color profile to **sRGB IEC61966-2.1** and the CMYK profile to **ISO Coated v2 (ECI)**, falling back to **Coated FOGRA39 (ISO 12647-2:2004)** if it is unavailable;
+- Detects the page dimensions from the filename by running [**PageSizeFromFilename**](#pagesizefromfilename);
+- Enlarges the pasteboard size.
+
+The opposite of **DocCleanup**.
+
 #### **DocCleanup**
 
 <sub>⌘ _Suggested shortcut:_ F2</sub>
@@ -354,33 +377,17 @@ Runs a sequence of actions that brings the document to an approximately 'clean' 
 
 The opposite of **DocDefaults**.
 
-#### **DocDefaults**
-
-<sub>⌘ _Suggested shortcut:_ ⌥F2</sub>
-
-Runs a sequence of actions that prepares the document for editing:
-
-- Sets default preferences by running [**SetDefaultPrefs**](#setdefaultprefs);
-- Adds layers by running [**AddLayers**](#addlayers);
-- Adds swatches by running [**AddSwatches**](#addswatches);
-- Replaces fonts by running [**ReplaceFonts**](#replacefonts);
-- Sets the RGB color profile to **sRGB IEC61966-2.1** and the CMYK profile to **ISO Coated v2 (ECI)**, falling back to **Coated FOGRA39 (ISO 12647-2:2004)** if it is unavailable;
-- Detects the page dimensions from the filename by running [**PageSizeFromFilename**](#pagesizefromfilename);
-- Enlarges the pasteboard size.
-
-The opposite of **DocCleanup**.
-
 #### **OverrideMasterItems**
 
 Overrides master items on all pages and deletes unused masters.
 
 #### **RemoveScriptLabels**
 
-Sometimes objects that have a script label attached are reused, which may create problems later. The script deletes the labels of the selected objects, or all objects in the document if nothing is selected.
+Copied objects sometimes carry their script labels with them, which can cause problems later. The script removes the labels from the selected objects – or from every object in the document if nothing is selected.
 
 #### **RemoveStyles**
 
-Unnaplies paragraph/character/object styles from the selected objects, or all objects in the document if nothing is selected.
+Unapplies paragraph/character/object styles from the selected objects, or all objects in the document if nothing is selected.
 
 💡 **Tip:** The script will display a report if run while holding down the **Ctrl** key.
 
@@ -432,11 +439,11 @@ Inspired by [**showProps()**](https://github.com/grefel/indesignjs/blob/710e2373
 
 #### **GuidesAdd**
 
-When objects are selected, adds guides around their boundaries.
+With objects selected, adds guides around their bounds.
 
-When nothing is selected, adds guides at page edges and margin centers. Running the script again removes these guides.
+With nothing selected, adds guides at the page edges and at the margin centers. Running the script again removes them.
 
-💡 **Tip:** If **Opt** is also pressed, it will use spread guides.
+💡 **Tip:** If **Opt** is also pressed, it will add spread guides instead of page guides.
 
 #### **GuidesCollect**
 
@@ -448,13 +455,13 @@ Deletes all guides from the document.
 
 #### **MarkSafetyArea**
 
-Creates a frame around the page margins that visually marks the _safety area_ of a page. It's a stroked frame named **\<safety area\>** on the **.safety area** layer. It uses an existing **Safety area** swatch or creates one with R=0 G=180 B=255.
+Creates a frame around the page margins to mark the page's _safety area_. It's a stroked frame named **\<safety area\>** on the **.safety area** layer. It reuses the existing **Safety area** swatch, or creates one with R=0, G=180, B=255.
 
 💡 **Tip:** This script is designed to be run with [**QuickExport**](#quickexport).
 
 #### **MarkVisibleArea**
 
-Creates a frame around the page margins that visually marks the _visible area_ of a page. It's a stroked frame named **\<visible area\>** on the **.visible area** layer. It uses an existing **Visible area** swatch or creates one with R=255 G=180 B=0.
+Creates a frame around the page margins to mark the page's _visible area_. It's a stroked frame named **\<visible area\>** on the **.visible area** layer. It reuses the existing **Visible area** swatch, or creates one with R=255, G=180, B=0.
 
 💡 **Tip:** This script is designed to be run with [**QuickExport**](#quickexport).
 
@@ -485,13 +492,13 @@ Sets the current page margins from the selected objects.
 
 <sub>⌘ _Suggested shortcut:_ F3</sub>
 
-Adjusts page size, margins, and bleed based on the document name. It also creates a stroked frame named **\<visible area\>** around page margins on the **.visible area** layer. Uses an existing **Visible area** swatch or creates one with R=255 G=180 B=0.
+Sets the page size, margins and bleed from the document name. It also creates a stroked frame named **\<visible area\>** around page margins on the **.visible area** layer. It reuses the existing **Visible area** swatch, or creates one with R=255, G=180, B=0.
 
 It works with filenames structured like this:
 
     <Name>_<Total size WxH>[_<Visible area WxH>][_<Bleed>].indd
 
-Dimensions use `WxH` format (e.g., `000x000`, where `000` represents one or more digits, optional decimals, and optional `mm` or `cm` units). The first pair sets page size, the second pair (if present) defines the _visible area_, and a following one- or two-digit number sets bleed. The script handles extra spaces and characters flexibly.
+Dimensions use `WxH` format (e.g., `000x000`, where `000` represents one or more digits, optionally followed by a decimal part and an optional `mm` or `cm` unit). The first pair sets the page size, the second (if present) sets the _visible area_, and a trailing one- or two-digit number sets the bleed. Extra spaces and stray characters are tolerated.
 
 ⚠️ **Warning:** The units are ignored: dimensions are always in millimeters.
 
@@ -523,7 +530,7 @@ Resizes the current page to the selected objects.
 
 <sub>⌘ _Suggested shortcut:_ ⇧⌘F7</sub>
 
-Combines all open documents, sorted alphabetically by name.
+Combines all open documents, sorted alphabetically by name. Also overrides master items on all pages and deletes unused masters.
 
 #### **LayersToSpreads**
 
@@ -535,25 +542,23 @@ Sorts the spreads of the active document by ratio.
 
 #### **SplitDocBySpreads**
 
-Saves each spread of the active document to a separate file.
+Saves each spread of the active document to a separate file, appending a numeric index to the end of the file name.
 
-When a document name ends with a _separator_ (space, dot, underscore, or hyphen) followed by characters matching the number of spreads, each split file will include the corresponding character in its name. For example, `Document_ABC.indd` with three spreads becomes `Document_A.indd`, `Document_B.indd`, and `Document_C.indd`. If no sequence is detected, you'll be prompted to provide one.
+💡 **Tip:** To place the index at a different position, insert a `#` into the document name at the position where the index should appear.
 
-💡 **Tip:** The index is added to the end of the filename by default, but placing a `#` anywhere in the filename determines where the index will appear instead.
+#### **SplitSpreadsByOptions** / **ShowOrHideOptions**
 
-#### **SplitSpreadsByOptions** and **ShowOrHideOptions**
-
-<sub>⌘ _Suggested shortcuts:_ ⌥⌘F7 and ⌘F7</sub>
+<sub>⌘ _Suggested shortcuts:_ ⌥⌘F7 / ⌘F7</sub>
 
 ![Split spreads by options](.img/splitspreadsbyoptions.png)
 
-Your document may have multiple option-specific layers (e.g., for different languages). This script splits document spreads by these options, creating individual spreads for each one, or combines them by merging them into a single spread (just run the script repeatedly).
+A document can contain several sets of option-specific layers – one per language, for example. **SplitSpreadsByOptions** toggles between two states: a separate spread for each option, and a single spread with all options merged. Run the script repeatedly to switch between them.
 
-The options are autodetected from layer names; just use a colon (`:`) to specify them with this format: `<layer name>:<option>` – for example, **locale: de-CH**, **locale: fr-CH**, **locale: it-CH** for Swiss German, French, and Italian options:
+Options are detected automatically from layer names. To specify one, append a colon and the option to the layer name, using the format `<layer name>: <option>` – for example, `locale: de-CH`, `locale: fr-CH`, and `locale: it-CH` for the German, French, and Italian variants of a Swiss locale:
 
 ![Show/Hide Options](.img/script-showhideoptions.png)
 
-**ShowOrHideOptions** shows or hides the multiple option-specific layers.
+**ShowOrHideOptions** shows or hides the option-specific layers.
 
 ---
 
@@ -577,13 +582,13 @@ Zooms current layout window to 300%. It complements the predefined 100% (`⌘1`)
 
 <sub>⌘ _Suggested shortcut:_ F4</sub>
 
-It resembles **Fit Selection in Window** (`⌥⌘=`), but:
+Behaves like **Fit Selection in Window** (`⌥⌘=`), with three differences:
 
-- It brings the selection a little closer;
-- If the cursor is in a text frame, zooms on the whole frame;
-- Without anything selected zooms on the current spread.
+- It zooms in slightly closer;
+- If the cursor is inside a text frame, it zooms to the whole frame;
+- With nothing selected, it zooms to the current spread.
 
-It's sort of hack-ish and it assumes that **UI Sizing** is set to **Small** and **Application Frame** is used. Also, the variables `HC` and `VC` must be customized to your particular workspace. Very helpful, though. :)
+The script relies on the InDesign window geometry and is designed for **UI Sizing** set to **Small** and **Application Frame** enabled. The internal variables `HC` and `VC` must also be tuned to your workspace. Once configured, it works reliably. ;)
 
 #### **ZoomToSpreads**
 
@@ -611,7 +616,7 @@ Zooms on the first 3 spreads.
 
 </details>
 
-Use the numeric keypad to align the selected objects, with a single keystroke, to the **Align To** setting (see below).
+A single keypress on the numeric keypad aligns the selected objects to the **Align To** setting (see below) or to a key object if present.
 
 #### **ToggleAlignTo**
 
@@ -619,7 +624,7 @@ Use the numeric keypad to align the selected objects, with a single keystroke, t
 
 ![Align Panel](.img/alignto.png)
 
-Toggles **Align To** between selection, margins, page, or spread (just run it repeatedly).
+Cycles the **Align To** setting through selection, margins, page and spread; run the script repeatedly to advance through them.
 
 #### **ResetAlignTo**
 
@@ -676,11 +681,11 @@ Releases one or several objects from their _clipping frames_, trying to restore 
 
 These scripts reframe selected objects to fit the target area specified in the script name (page/spread, margins, bleed, or _visible area_) by:
 
-- _Extending_ edges that touch or nearly touch a trigger zone (either the target area or the visible area); by default this zone is 1% of the visible area[^1];
+- _Extending_ edges that touch or come close to a trigger zone (the target area or the _visible area_); by default, the zone is 1% of the visible area[^1].
 
-- _Reducing_ edges that extend beyond the target area.
+- _Reducing_ edges that extend past the target area.
 
-Simple rectangles and lines are directly reframed. Rotated objects, ovals, groups etc. are placed in clipping frames. Only clipped objects, straight frames, and lines will be extended. Frames with embedded content are limited to their content boundaries.
+Simple rectangles and lines are reframed in place. Rotated objects, ovals, groups, etc. are placed in clipping frames. Extension applies only to clipped objects, straight frames, and lines. Frames with embedded content are never reframed beyond their content bounds.
 
 The **\*Forced** variants simply reframe the objects to the target area.
 
@@ -720,7 +725,7 @@ Running it repeatedly increases the auto-sizing levels (from **None** to **Heigh
 
 </details>
 
-Use the numeric keypad to set the reference point used for transformations (similar to clicking the little proxy squares in the **Control** palette):
+Sets the transformation reference point from the numeric keypad, like clicking the proxy squares in the **Control** panel:
 
 ![Proxy](.img/proxy.png)
 
@@ -753,7 +758,7 @@ Scales all selected objects as a group to match the target area specified in the
 
 This is a slightly modified version of [**OffsetPath**](https://creativepro.com/indesign-cad-tool/) by Olav Martin Kvern, which uses a clever method to create paths around selected objects at a custom offset distance:
 
-> When you apply a Contour-type text wrap to an object, you’re creating a path around that object—and you can specify an offset distance. The text wrap path is accessible via scripting. That means that we could apply a text wrap with a given offset, then capture the path and path points of that path, turn off text wrap, and then create a new path from those geometric coordinates.
+> When you apply a Contour-type text wrap to an object, you’re creating a path around that object – and you can specify an offset distance. The text wrap path is accessible via scripting. That means that we could apply a text wrap with a given offset, then capture the path and path points of that path, turn off text wrap, and then create a new path from those geometric coordinates.
 
 I fixed some bugs, added a default value, an option to join contours, and undo.
 
@@ -781,13 +786,13 @@ Adds a QR code on each spread of the active document (outside _visible area_, if
 |:-----------------------------------:|:--------------------------------:|
 | ![QR on document](.img/qr-ondoc.png) | ![QR on file](.img/qr-onfile.png) |
 
-When the document name ends with a separator (space, dot, underscore, or hyphen) and a sequence of characters matching the number of spreads (a _suffix_), each generated file will include its corresponding character. For example, `Document_ABC.indd` with three spreads will create `Document_A_QR.pdf`, `Document_B_QR.pdf`, and `Document_C_QR.pdf`.
+If the document name ends with a separator (space, dot, underscore or hyphen) followed by one character per spread, those characters index the exported files in order: for example, `Document_ABC.indd` with three spreads exports `Document_A_QR.pdf`, `Document_B_QR.pdf`, and `Document_C_QR.pdf`.
 
 💡 **Tip:** The script does a decent job breaking the label into multiple lines, but you can use `|` to insert manual line breaks.
 
 #### **QRBatch**
 
-Does the same thing as **QR** but in a non-interactive way: retrieves a list of codes from a TSV data file named `qr.tsv` ([sample](Samples/qr.tsv)) and adds them to existing documents, or creates separate files (the suffix thingy applies here as well):
+Does the same thing as **QR** but in a non-interactive way: retrieves a list of codes from a TSV data file named `qr.tsv` ([sample](Samples/qr.tsv)) and adds them to existing documents, or creates separate files (the suffix thingy above applies here as well):
 
 | Filename           | Code   | On doc |
 |:-------------------|:-------|:------:|
@@ -816,7 +821,7 @@ Blank lines are ignored; everything after a `#` (comments) is ignored.
 
 ⚠️️ **Warning:** Many scripts use dynamically linked functions from `lib/`, so the folder structure should be maintained after downloading the repository. If you instead download a [release](https://github.com/pchiorean/Indentz/releases)[^2] (which is statically linked), you can use each script independently.
 
-💡 **Tip:** You can easily create a static release by running `node tools/build-release.mjs` from the root folder.
+💡 **Tip:** You can create a static release by running `node tools/build-release.mjs` from the root folder.
 
 ## Acknowledgements
 
@@ -829,7 +834,7 @@ Special thanks to Adrian Frigioiu and others for bug reports and feedback.
 © 2020-2026 Paul Chiorean \<jpeg@basement.ro\>.\
 The code is released under the [MIT License](License.txt).
 
-<sub>Last updated: December 13, 2026</sub>
+<sub>Last updated: December 14, 2026</sub>
 
 [^1]: The value is configurable by editing the constant `SNAP_PCT` from **fitTo()**.
 

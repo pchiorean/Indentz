@@ -73,7 +73,7 @@ Name                             |     Fn | Description
 **ScaleToSpreadBleed**           |    ⇧F5 | Scales the selected objects to the spread bleed
 **ScaleToSpreadBleedH**          |   ⇧⌘F5 | Scales the selected objects to the spread bleed top/bottom size
 **ScaleToSpreadBleedW**          |        | Scales the selected objects to the spread bleed left/right size
-**SetDefaultPrefs**              |        | Sets opionated default preferences
+**SetDefaultPrefs**              |        | Sets opinionated default preferences
 **SetRefPointToB**               |  ⌃Num2 | Sets 'Transform Reference Point' to bottom
 **SetRefPointToBL**              |  ⌃Num1 | Sets 'Transform Reference Point' to bottom-left
 **SetRefPointToBR**              |  ⌃Num3 | Sets 'Transform Reference Point' to bottom-right

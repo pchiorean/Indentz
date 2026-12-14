@@ -20,11 +20,11 @@ Now, the updates:
   - Speed optimizations.
 
 - **DocCleanup**
-  - Now it will also remove empty color groups.
+  - `new` Now it will also remove empty color groups.
   - When trimming the trailing whitespace, it will use GREP matching; that fixes some unfortunate restyling.
 
 - **ResetLayers**
-  - Now it will also restore the original layer color.
+  - `new` Now it will also restore the original layer color.
 
 - **SwatchesCleanup**
   - Unnamed colors were added by calling the **Add Unnamed Colors** menu item by name, which varies depending on the application language; fixed.
@@ -34,7 +34,7 @@ Now, the updates:
 - **QuickExport**
   - Changed default export profiles to **_LowRes** and **_HighRes**.
   - The settings folder is no longer hidden; also, when the user folder can't be detected (OneDrive, anyone?), settings are saved alongside the script.
-  - Added an optional filename prefix.
+  - `new` Added an optional filename prefix.
   - The subfolder and date fields are now user-editable (tip: you can use relative paths for the subfolder).
   - The index of exported files now increments for formats other than PDF.
   - When manually entering an out-of-bounds value for custom DPI or custom bleed, the script displays an error message instead of resetting the value.
@@ -42,12 +42,12 @@ Now, the updates:
   - Fixed a bug related to page numbering (will always use **Absolute Numbering**).
 
 - **QuickPackage** `new`
-  - Added a script that packages all open documents or a selected folder; hold **Opt/Alt** for flat packaging (will use common asset folders).
+  - Added a script that packages all open documents or a selected folder; hold **Opt/Alt** for flat packaging (it will use common asset folders).
 
 #### Housekeeping
 
 - **DocCleanup**
-  - Sets document units if they are specified in the filename ('pt', 'px', 'mm', 'cm', and 'in').
+  - `new` Sets document units if they are specified in the filename ('pt', 'px', 'mm', 'cm', and 'in').
   - Empty frames on the dielines layers were converted to graphic frames; fixed.
 
 - **OverrideMasterItems** `new`
@@ -57,7 +57,7 @@ Now, the updates:
   - Sets **Appearance of Black** to overprint '\[Black\]' swatch at 100%.
   - Disabled the annoying alt text adornment icons.
   - Disabled opening of PDFs after export, and several other settings.
-  - Added a report when using the **Ctrl** key.
+  - `new` Added a report when using the **Ctrl** key.
 
 #### Layout
 
@@ -70,7 +70,7 @@ Now, the updates:
 #### Pagination
 
 - **JoinDocs**
-  - Master items will also be overridden on every page, and all masters will be removed.
+  - `new` Master items will also be overridden on every page, and all masters will be removed.
 
 - **ShowOrHideOptions** `new`
   - A new script that shows or hides option-specific layers (see **SplitSpreadsByOptions** below).
@@ -79,7 +79,7 @@ Now, the updates:
   - A new script that sorts the spreads of the active document by ratio.
 
 - **SplitDocBySpreads**
-  - Removed the prompt asking the user for a list of suffixes; now it splits the spreads without interaction, using sequential numbers.
+  - `brk` Removed the prompt asking the user for a list of suffixes; now it splits the spreads without interaction, using sequential numbers.
 
 - **SplitSpreadsByOptions**
   - `brk` You can now have any number of option-specific layers (e.g., layers for different languages). These options are autodetected from layer names; just use a colon (':') to add them in this format: `<layer name>:<option>` – for example, **locale: de-CH**, **locale: fr-CH**, **locale: it-CH** for Swiss German, French, and Italian options.
@@ -96,7 +96,7 @@ Now, the updates:
 
 - **Clip/ClipRelease**
   - `new` Added an optional 'grid mode' when using **Opt/Alt** (useful when you just want to temporarily clip something).
-  - Clipped objects will now be released onto their original layers (created if necessary).
+  - `new` Clipped objects will now be released onto their original layers (created if necessary).
 
 #### Fit
 
@@ -105,9 +105,9 @@ Now, the updates:
 
 ### Other
 
+- `new` Added a much-needed release build script: you can now easily create statically built releases by running `node tools/build-release.mjs` from the root folder.
 - The progress bar will be more reliably placed in the center of the screen. It will also run faster by repainting less often.
 - The report dialog is now resizable and will also prefer the center of the screen.
-- Added a much-needed release build script: you can now easily create statically built releases by running `node tools/build-release.mjs` from the root folder.
 - Many bug fixes and tweaks, too many to be mentioned here.
 
 For other changes not mentioned here, see the full [changelog](https://github.com/pchiorean/Indentz/blob/XXXXXXX/CHANGELOG.md).
