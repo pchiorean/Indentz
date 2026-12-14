@@ -1,5 +1,5 @@
 /*
-	Add/merge swatches 26.12.12
+	Add/merge swatches 26.12.13
 	(c) 2020-2026 Paul Chiorean <jpeg@basement.ro>
 
 	Adds/merges swatches using a 5-column TSV file named `swatches.tsv`:
@@ -104,6 +104,9 @@ function main() {
 	oldRedraw = app.scriptPreferences.enableRedraw;
 	if (data.records.length > 9) progressBar = new ProgressBar(title, data.records.length);
 	app.scriptPreferences.enableRedraw = false;
+
+	// Execute Swatches > 'Add Unnamed Colors'
+	if ((menu = app.menuActions.itemByID(16403)).enabled) menu.invoke();
 
 	try {
 		// Cache color names
