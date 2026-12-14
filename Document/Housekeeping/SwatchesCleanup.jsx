@@ -1,6 +1,6 @@
 /*
-	Cleanup swatches 24.11.20
-	Paul Chiorean <jpeg@basement.ro>
+	Cleanup swatches 26.12.13
+	Paul Chiorean <jpeg@basement.ro> and others
 
 	Converts RGB swatches to CMYK, renames them to 'C= M= Y= K=' format, deletes unused.
 */
@@ -10,15 +10,16 @@ if (!(doc = app.activeDocument)) exit();
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Cleanup swatches');
 
 function main() {
-	// Add unnamed colors
-	if ((menu = app.menuActions.itemByID(16403)).enabled) menu.invoke(); // 'Add All Unnamed Colors'
+	var menu, c, swa;
+
+	// Execute Swatches > 'Add Unnamed Colors'
+	if ((menu = app.menuActions.itemByID(16403)).enabled) menu.invoke();
 
 	convertRGB2CMYK(); // Convert RGB process colors to CMYK
 	normalizeCMYK(); // Normalize similar CMYK swatches
 
 	// Delete unused and odd swatches
-	var c;
-	var swa = doc.unusedSwatches;
+	swa = doc.unusedSwatches;
 	while ((c = swa.shift())) if (c.name !== '') c.remove();
 
 	try { doc.colors.itemByName('R=0 G=0 B=0').remove('Black'); } catch (e) {}
