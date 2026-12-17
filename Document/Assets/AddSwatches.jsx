@@ -51,7 +51,7 @@
 
 if (!(doc = app.activeDocument)) exit();
 
-// @includepath '.;./lib;../lib;../../lib';
+// @includepath '.;./lib;../lib;../../lib;../../../../lib';
 // @include 'parseDataFile.jsxinc';
 // @include 'progressBar.jsxinc';
 // @include 'report.jsxinc';

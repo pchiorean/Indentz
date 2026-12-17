@@ -29,7 +29,7 @@
 
 if (!(doc = app.activeDocument)) exit();
 
-// @includepath '.;./lib;../lib;../../lib';
+// @includepath '.;./lib;../lib;../../lib;../../../../lib';
 // @include 'isInArray.jsxinc';
 
 app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Set page dimensions');
