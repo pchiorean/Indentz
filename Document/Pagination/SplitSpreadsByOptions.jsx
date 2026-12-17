@@ -34,8 +34,7 @@ if (!(doc = app.activeDocument)) exit();
 // @includepath '.;./lib;../lib;../../lib';
 // @include 'getPageItems.jsxinc';
 
-// app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Split/join spreads by options');
-main();
+app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, 'Split/join spreads by options');
 
 function main() {
 	var item, items, layer, option, i, k, l;
