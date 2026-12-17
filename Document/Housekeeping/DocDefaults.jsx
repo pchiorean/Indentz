@@ -20,29 +20,21 @@ var script = (function () { try { return app.activeScript; } catch (e) { return 
 var progressBar = new ProgressBar('Set document defaults', 7);
 
 progressBar.update();
-app.doScript(File(script.path + '/SetDefaultPrefs.jsx'),
-ScriptLanguage.JAVASCRIPT, undefined,
-UndoModes.ENTIRE_SCRIPT, 'Set preferences');
+app.doScript(File(script.path + '/SetDefaultPrefs.jsx'), ScriptLanguage.JAVASCRIPT);
 
 progressBar.update();
 app.doScript(function () {
-	app.doScript(File(script.path + '../Assets/AddLayers.jsx'),
-	ScriptLanguage.JAVASCRIPT, undefined,
-	UndoModes.ENTIRE_SCRIPT, 'Add layers');
+	app.doScript(File(script.path + '/../Assets/AddLayers.jsx'), ScriptLanguage.JAVASCRIPT);
 	doc.layers.everyItem().locked = false;
 },
 ScriptLanguage.JAVASCRIPT, undefined,
 UndoModes.ENTIRE_SCRIPT, 'Add layers');
 
 progressBar.update();
-app.doScript(File(script.path + '../Assets/AddSwatches.jsx'),
-ScriptLanguage.JAVASCRIPT, undefined,
-UndoModes.ENTIRE_SCRIPT, 'Add swatches');
+app.doScript(File(script.path + '/../Assets/AddSwatches.jsx'), ScriptLanguage.JAVASCRIPT);
 
 progressBar.update();
-app.doScript(File(script.path + '../Assets/ReplaceFonts.jsx'),
-ScriptLanguage.JAVASCRIPT, undefined,
-UndoModes.ENTIRE_SCRIPT, 'Replace fonts');
+app.doScript(File(script.path + '/../Assets/ReplaceFonts.jsx'), ScriptLanguage.JAVASCRIPT);
 
 progressBar.update();
 doc.textPreferences.showInvisibles = true;
@@ -61,9 +53,7 @@ UndoModes.ENTIRE_SCRIPT, 'Set color preferences');
 
 progressBar.update();
 app.doScript(function () {
-	app.doScript(File(script.path + '../Layout/PageSizeFromFilename.jsx'),
-	ScriptLanguage.JAVASCRIPT, undefined,
-	UndoModes.ENTIRE_SCRIPT, 'Set page dimensions');
+	app.doScript(File(script.path + '/../Layout/PageSizeFromFilename.jsx'), ScriptLanguage.JAVASCRIPT);
 	doc.pasteboardPreferences.pasteboardMargins = [ -1, (doc.pages[0].bounds[2] - doc.pages[0].bounds[0]) / 4 ];
 },
 ScriptLanguage.JAVASCRIPT, undefined,
